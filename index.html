@@ -105,6 +105,8 @@
     gap: 8px;
   }
   .event-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
     appearance: none;
     background: rgba(255, 255, 255, 0.10);
     color: #fff;
@@ -119,6 +121,9 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23E9D5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
+  }
+  .event-select::-ms-expand {
+    display: none;
   }
   .event-select option {
     background: #1f123d;
@@ -155,6 +160,7 @@
   .event-chip {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
     padding: 6px 14px;
     border-radius: var(--radius-pill);
@@ -164,6 +170,9 @@
     font-size: 0.74rem;
     font-weight: 600;
     margin-bottom: 18px;
+    max-width: 100%;
+    text-wrap: balance;
+    line-height: 1.35;
   }
   .chip-dot {
     width: 8px;
@@ -752,7 +761,7 @@
         <div class="hero-card">
           <div class="event-chip">
             <span class="chip-dot"></span>
-            <span id="eventMetaChip">Dent CMU Implant Forum 2026</span>
+            <span id="eventMetaChip" data-i18n="loadingEvent">กำลังโหลดข้อมูลงาน...</span>
           </div>
 
           <div class="scan-emblem" aria-hidden="true">
@@ -815,7 +824,7 @@
             <button type="button" id="btnToggleSelect" class="tool-btn">✓ <span data-i18n="btnSelect">เลือกรูป</span></button>
             <button type="button" id="btnSelectAll" class="tool-btn" style="display:none;" data-i18n="btnSelectAll">เลือกทั้งหมด</button>
             <button type="button" id="btnDownloadPhotos" class="tool-btn download-photos">
-              🖼️ <span id="downloadPhotosLabel">บันทึกลงแอปโฟโต้</span> (<span id="photosBtnCount">0</span>)
+              🖼️ <span id="downloadPhotosLabel">บันทึก</span> (<span id="photosBtnCount">0</span>)
             </button>
             <button type="button" id="btnDownloadZip" class="tool-btn subtle-outline">
               📦 <span data-i18n="btnDownloadZip">ดาวน์โหลด .zip</span> (<span id="zipBtnCount">0</span>)
@@ -887,24 +896,24 @@
     <div class="dlg-body">
       <div class="tip-grid">
         <div class="tip-box">
-          <strong>1. หน้าตรงชัดเจน</strong>
-          <span>มองตรงกล้อง เห็นใบหน้าครบถ้วน</span>
+          <strong data-i18n="tip1Title">1. หน้าตรงชัดเจน</strong>
+          <span data-i18n="tip1Desc">มองตรงกล้อง เห็นใบหน้าครบถ้วน</span>
         </div>
         <div class="tip-box">
-          <strong>2. แสงสว่างเพียงพอ</strong>
-          <span>ไม่ย้อนแสง ภาพไม่มืดหรือเบลอ</span>
+          <strong data-i18n="tip2Title">2. แสงสว่างเพียงพอ</strong>
+          <span data-i18n="tip2Desc">ไม่ย้อนแสง ภาพไม่มืดหรือเบลอ</span>
         </div>
         <div class="tip-box">
-          <strong>3. ไม่สวมหน้ากาก</strong>
-          <span>ไม่ใส่แมสก์หรือแว่นตากันแดด</span>
+          <strong data-i18n="tip3Title">3. ไม่สวมหน้ากาก</strong>
+          <span data-i18n="tip3Desc">ไม่ใส่แมสก์หรือแว่นตากันแดด</span>
         </div>
         <div class="tip-box">
-          <strong>4. ถ่ายภาพคนเดียว</strong>
-          <span>1 ภาพต่อ 1 ใบหน้าเท่านั้น</span>
+          <strong data-i18n="tip4Title">4. ถ่ายภาพคนเดียว</strong>
+          <span data-i18n="tip4Desc">1 ภาพต่อ 1 ใบหน้าเท่านั้น</span>
         </div>
       </div>
-      <p style="font-size:0.80rem; color:#c4b5fd;">
-        🔒 <strong>ความเป็นส่วนตัว (PDPA):</strong> ระบบประมวลผลใบหน้าเพื่อค้นหาเฉพาะภาพที่มีคุณปรากฏอยู่ในงานประชุมเท่านั้น ไม่เปิดเผยภาพของผู้อื่น และไม่บันทึกไฟล์เซลฟี่ของคุณไว้บนเซิร์ฟเวอร์ครับ
+      <p style="font-size:0.80rem; color:#c4b5fd;" data-i18n="pdpaNotice">
+        🔒 ความเป็นส่วนตัว (PDPA): ระบบประมวลผลใบหน้าเพื่อค้นหาเฉพาะภาพที่มีคุณปรากฏอยู่ในงานประชุมเท่านั้น ไม่เปิดเผยภาพของผู้อื่น และไม่บันทึกไฟล์เซลฟี่ของคุณไว้บนเซิร์ฟเวอร์ครับ
       </p>
     </div>
   </dialog>
@@ -925,7 +934,7 @@
       <canvas id="cameraCanvas" hidden></canvas>
       <div class="camera-actions">
         <button type="button" id="btnSnapPhoto" class="btn-secondary" autofocus>📷 <span data-i18n="btnSnap">ถ่ายภาพและค้นหา</span></button>
-        <button type="button" id="btnUseNativeCamera" class="tool-btn">สลับใช้กล้องมือถือ</button>
+        <button type="button" id="btnUseNativeCamera" class="tool-btn" data-i18n="btnNativeCam">สลับใช้กล้องมือถือ</button>
       </div>
     </div>
   </dialog>
@@ -943,15 +952,36 @@
     </div>
     <div class="lightbox-footer">
       <div class="nav-group">
-        <button type="button" id="btnPrevPhoto" class="tool-btn">← ก่อนหน้า</button>
-        <button type="button" id="btnNextPhoto" class="tool-btn">ถัดไป →</button>
+        <button type="button" id="btnPrevPhoto" class="tool-btn" data-i18n="btnPrev">← ก่อนหน้า</button>
+        <button type="button" id="btnNextPhoto" class="tool-btn" data-i18n="btnNext">ถัดไป →</button>
       </div>
       <div class="nav-group">
         <button type="button" id="btnSaveSingleToPhotos" class="btn-secondary" style="padding:10px 16px; font-size:0.84rem;">
-          🖼️ บันทึกลงแอปโฟโต้
+          🖼️ <span data-i18n="btnSave">บันทึก</span>
         </button>
         <button type="button" id="btnDownloadSingleFile" class="tool-btn" style="padding:10px 14px; font-size:0.82rem;">
-          ⬇ ไฟล์ .jpg
+          ⬇ <span data-i18n="btnJpgFile">ไฟล์ .jpg</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 4: Mobile Ready-to-Share (Fresh User Gesture for iOS/Android Save to Photos) -->
+  <dialog id="shareReadyDialog" closedby="any" aria-labelledby="shareReadyTitle">
+    <div class="dlg-header">
+      <h1 id="shareReadyTitle" data-i18n="shareReadyTitle">เตรียมภาพเรียบร้อยแล้ว</h1>
+      <form method="dialog">
+        <button type="submit" class="dlg-close" aria-label="ปิดหน้าต่าง">✕</button>
+      </form>
+    </div>
+    <div class="dlg-body" style="text-align:center;">
+      <p id="shareReadyDesc" style="margin-bottom:18px; color:#f3e8ff;"></p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" id="btnConfirmShareNow" class="btn-secondary" autofocus>
+          🖼️ <span id="confirmShareLabel">แตะเพื่อบันทึกภาพ</span>
+        </button>
+        <button type="button" id="btnFallbackDirectFiles" class="tool-btn" style="justify-content:center; padding:11px;">
+          ⬇ <span data-i18n="btnFallbackFiles">ดาวน์โหลดเป็นไฟล์ .jpg แทน</span>
         </button>
       </div>
     </div>
@@ -1003,10 +1033,14 @@
     mediaStream: null,
     isDownloading: false,
     photoBatchOffset: 0,
+    pendingShareFiles: null,
+    pendingShareOnDone: null,
   };
 
   const I18N = {
     th: {
+      pageTitle: "CE DENT CMU • ค้นหาภาพงานประชุมด้วยใบหน้า",
+      loadingEvent: "กำลังโหลดข้อมูลงาน...",
       brandSub: "ค้นหาภาพงานประชุมด้วย AI",
       heroTitle: "เลือกวิธีค้นหาภาพด้วยใบหน้า",
       heroDesc: "ถ่ายภาพเซลฟี่หน้าตรง หรือนำเข้าภาพถ่ายของคุณ เพื่อค้นหารูปภาพภายในงานประชุม",
@@ -1016,15 +1050,33 @@
       galleryTitle: "อัลบั้มภาพของคุณ",
       btnSelect: "เลือกรูป",
       btnSelectAll: "เลือกทั้งหมด",
+      btnSave: "บันทึก",
       btnDownloadZip: "ดาวน์โหลด .zip",
+      btnPrev: "← ก่อนหน้า",
+      btnNext: "ถัดไป →",
+      btnJpgFile: "ไฟล์ .jpg",
+      btnNativeCam: "สลับใช้กล้องมือถือ",
       dockGallery: "ผลลัพธ์",
       dockSearch: "ค้นหา",
       dockHelp: "วิธีใช้",
       helpTitle: "เคล็ดลับค้นหาภาพให้แม่นยำ & ความเป็นส่วนตัว",
+      tip1Title: "1. หน้าตรงชัดเจน",
+      tip1Desc: "มองตรงกล้อง เห็นใบหน้าครบถ้วน",
+      tip2Title: "2. แสงสว่างเพียงพอ",
+      tip2Desc: "ไม่ย้อนแสง ภาพไม่มืดหรือเบลอ",
+      tip3Title: "3. ไม่สวมหน้ากาก",
+      tip3Desc: "ไม่ใส่แมสก์หรือแว่นตากันแดด",
+      tip4Title: "4. ถ่ายภาพคนเดียว",
+      tip4Desc: "1 ภาพต่อ 1 ใบหน้าเท่านั้น",
+      pdpaNotice: "🔒 ความเป็นส่วนตัว (PDPA): ระบบประมวลผลใบหน้าเพื่อค้นหาเฉพาะภาพที่มีคุณปรากฏอยู่ในงานประชุมเท่านั้น ไม่เปิดเผยภาพของผู้อื่น และไม่บันทึกไฟล์เซลฟี่ของคุณไว้บนเซิร์ฟเวอร์ครับ",
       camTitle: "จัดใบหน้าให้อยู่ในกรอบแล้วกดถ่าย",
       btnSnap: "ถ่ายภาพและค้นหา",
+      shareReadyTitle: "เตรียมภาพเรียบร้อยแล้ว",
+      btnFallbackFiles: "ดาวน์โหลดเป็นไฟล์ .jpg แทน",
     },
     en: {
+      pageTitle: "CE DENT CMU • Event Photo AI Search",
+      loadingEvent: "Loading event...",
       brandSub: "Event Photo AI Search",
       heroTitle: "Find Your Event Photos by Face",
       heroDesc: "Take a front-facing selfie or upload a photo to find all your moments from the conference.",
@@ -1034,13 +1086,29 @@
       galleryTitle: "Your Matched Photos",
       btnSelect: "Select",
       btnSelectAll: "Select All",
+      btnSave: "Save",
       btnDownloadZip: "Download .zip",
+      btnPrev: "← Prev",
+      btnNext: "Next →",
+      btnJpgFile: ".jpg File",
+      btnNativeCam: "Use Phone Camera",
       dockGallery: "Results",
       dockSearch: "Search",
       dockHelp: "Guide",
       helpTitle: "Selfie Tips & Privacy (PDPA)",
+      tip1Title: "1. Clear Front Face",
+      tip1Desc: "Look straight at the camera clearly",
+      tip2Title: "2. Good Lighting",
+      tip2Desc: "Avoid backlight, dark, or blurry shots",
+      tip3Title: "3. No Mask or Shades",
+      tip3Desc: "Remove face mask and sunglasses",
+      tip4Title: "4. Single Person Only",
+      tip4Desc: "One face per photo for accuracy",
+      pdpaNotice: "🔒 Privacy (PDPA): Your selfie is processed only to find photos containing your face in this conference album. Other attendees' photos remain private and your selfie is not stored on the server.",
       camTitle: "Center your face inside the oval",
       btnSnap: "Capture & Search",
+      shareReadyTitle: "Photos Ready to Save",
+      btnFallbackFiles: "Download as .jpg files instead",
     },
   };
 
@@ -1065,11 +1133,22 @@
   function applyLang() {
     const dict = I18N[state.lang];
     document.documentElement.lang = state.lang;
+    document.title = dict.pageTitle;
     for (const el of document.querySelectorAll("[data-i18n]")) {
       const k = el.getAttribute("data-i18n");
       if (dict[k]) el.textContent = dict[k];
     }
+    $("eventSelect").setAttribute("aria-label", state.lang === "th" ? "เลือกงานอีเวนต์" : "Select event");
+    $("dockCamera").setAttribute("aria-label", state.lang === "th" ? "ถ่ายภาพใบหน้า" : "Take selfie");
     $("langLabel").textContent = state.lang === "th" ? "EN" : "TH";
+    updateEventChip();
+    if (state.photos.length) {
+      $("resultCountBadge").textContent = `${state.photos.length} ${state.lang === "th" ? "รูป" : "photos"}`;
+      updateSelectionUi();
+      if ($("lightboxDialog").open) {
+        updateLightboxHeader();
+      }
+    }
   }
 
   function showStatus(kind, htmlMsg) {
@@ -1088,9 +1167,15 @@
     const ev = state.events.find((e) => e.event_id === state.eventId);
     if (ev) {
       const statusText = ev.is_ended
-        ? `ค้นหาย้อนหลังได้อีก ${Math.max(0, ev.days_left ?? 0)} วัน`
-        : `${ev.indexed_photos} รูปในคลัง`;
+        ? (state.lang === "th"
+            ? `เหลือ ${Math.max(0, ev.days_left ?? 0)} วัน`
+            : `${Math.max(0, ev.days_left ?? 0)}d left`)
+        : (state.lang === "th"
+            ? `${ev.indexed_photos} รูป`
+            : `${ev.indexed_photos} photos`);
       $("eventMetaChip").textContent = `${ev.name} • ${statusText}`;
+    } else if (state.events.length === 0) {
+      $("eventMetaChip").textContent = I18N[state.lang].loadingEvent;
     } else {
       $("eventMetaChip").textContent = "CE DENT CMU Event Gallery";
     }
@@ -1105,7 +1190,7 @@
       const sel = $("eventSelect");
       sel.innerHTML = "";
       if (state.events.length === 0) {
-        sel.innerHTML = `<option value="">ยังไม่มีงานอีเวนต์ที่เปิดอยู่</option>`;
+        sel.innerHTML = `<option value="">${state.lang === "th" ? "ยังไม่มีงานอีเวนต์ที่เปิดอยู่" : "No active events"}</option>`;
         updateEventChip();
         return;
       }
@@ -1122,7 +1207,7 @@
       updateEventChip();
     } catch (err) {
       $("eventSelect").innerHTML = `<option value="${state.eventId || ""}">CE DENT CMU Event</option>`;
-      updateEventChip();
+      $("eventMetaChip").textContent = "CE DENT CMU Event Gallery";
     }
   }
 
@@ -1150,18 +1235,24 @@
         state.selectedIds.clear();
         state.selectMode = false;
         state.photoBatchOffset = 0;
-        showStatus("success", `✅ ${data.message}`);
+        const okMsg = state.lang === "th"
+          ? (data.message || `พบรูปของคุณทั้งหมด ${state.photos.length} รูปครับ`)
+          : `Found ${state.photos.length} matched photos!`;
+        showStatus("success", `✅ ${okMsg}`);
         renderGallery();
+        setActiveDock("dockGallery");
         $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (data.status === "ok_no_match") {
         state.photos = [];
         $("gallerySection").classList.remove("visible");
-        showStatus("error", `ℹ️ ${data.message}`);
+        showStatus("error", `ℹ️ ${data.message || (state.lang === "th" ? "ยังไม่พบรูปของคุณในอัลบั้มนี้ครับ" : "No matching photos found yet.")}`);
       } else {
-        showStatus("error", `⚠️ ${data.message || "ไม่สามารถค้นหาภาพได้ กรุณาลองใหม่อีกครั้งครับ"}`);
+        showStatus("error", `⚠️ ${data.message || (state.lang === "th" ? "ไม่สามารถค้นหาภาพได้ กรุณาลองใหม่อีกครั้งครับ" : "Search failed. Please try again.")}`);
       }
     } catch (err) {
-      showStatus("error", "⚠️ เชื่อมต่อเซิร์ฟเวอร์ AI ไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ");
+      showStatus("error", state.lang === "th"
+        ? "⚠️ เชื่อมต่อเซิร์ฟเวอร์ AI ไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ"
+        : "⚠️ Could not reach AI server. Please try again.");
     } finally {
       $("btnTakePhoto").disabled = false;
       $("btnUploadPhoto").disabled = false;
@@ -1173,35 +1264,50 @@
     const grid = $("photoGrid");
     if (!state.photos.length) {
       sec.classList.remove("visible");
+      grid.innerHTML = "";
       return;
     }
     sec.classList.add("visible");
     $("resultCountBadge").textContent = `${state.photos.length} ${state.lang === "th" ? "รูป" : "photos"}`;
-    grid.className = state.selectMode ? "photo-grid select-mode" : "photo-grid";
     grid.innerHTML = "";
 
     state.photos.forEach((p, idx) => {
       const card = document.createElement("div");
-      card.className = state.selectedIds.has(p.photo_id) ? "photo-card selected" : "photo-card";
+      card.className = "photo-card";
+      card.dataset.photoId = p.photo_id;
       card.innerHTML = `
         <img src="${p.preview_url}" alt="Event photo ${idx + 1}" loading="lazy" decoding="async" />
         <span class="score-tag">${(p.score * 100).toFixed(0)}%</span>
-        <span class="check-circle">${state.selectedIds.has(p.photo_id) ? "✓" : ""}</span>
+        <span class="check-circle"></span>
       `;
       card.addEventListener("click", () => {
         if (state.selectMode) {
           if (state.selectedIds.has(p.photo_id)) state.selectedIds.delete(p.photo_id);
           else state.selectedIds.add(p.photo_id);
           state.photoBatchOffset = 0;
+          syncGallerySelectionDom();
           updateSelectionUi();
-          renderGallery();
         } else {
           openLightbox(idx);
         }
       });
       grid.appendChild(card);
     });
+    syncGallerySelectionDom();
     updateSelectionUi();
+  }
+
+  // Update selection classes in-place WITHOUT recreating <img> elements (prevents thumbnail flash/blanking!)
+  function syncGallerySelectionDom() {
+    const grid = $("photoGrid");
+    grid.classList.toggle("select-mode", state.selectMode);
+    for (const card of grid.querySelectorAll(".photo-card")) {
+      const pid = card.dataset.photoId;
+      const isSel = state.selectedIds.has(pid);
+      card.classList.toggle("selected", isSel);
+      const circle = card.querySelector(".check-circle");
+      if (circle) circle.textContent = isSel ? "✓" : "";
+    }
   }
 
   function getTargetPhotos() {
@@ -1233,42 +1339,46 @@
     $("zipBtnCount").textContent = String(count);
 
     if (isOverLimit) {
-      // > 20 photos: recommend ZIP as primary, while still allowing batch image save (<=20 per batch)
       btnZip.className = "tool-btn download-zip";
       btnPhotos.className = "tool-btn subtle-outline";
       const startNum = state.photoBatchOffset + 1;
       const endNum = Math.min(count, state.photoBatchOffset + MAX_DIRECT_PHOTOS);
       $("downloadPhotosLabel").textContent = state.lang === "th"
-        ? `ไฟล์ภาพ (ชุด ${startNum}-${endNum})`
-        : `Photos (${startNum}-${endNum})`;
+        ? `บันทึก (ชุด ${startNum}-${endNum})`
+        : `Save (${startNum}-${endNum})`;
       $("downloadHint").innerHTML = state.lang === "th"
-        ? `<span>💡 เลือกไว้ <strong>${count} รูป</strong> (มากกว่า 20 รูป) — แนะนำดาวน์โหลดเป็น <strong>ไฟล์ .zip</strong> หรือเลือกบันทึกเป็นไฟล์ภาพทีละ 20 รูปได้ทั้ง 2 แบบครับ</span>`
-        : `<span>💡 <strong>${count} photos</strong> selected (&gt;20) — <strong>ZIP</strong> recommended, or save directly to Photos in batches of 20.</span>`;
+        ? `<span>💡 เลือกไว้ <strong>${count} รูป</strong> (มากกว่า 20 รูป) — แนะนำ <strong>ดาวน์โหลด .zip</strong> หรือกด <strong>บันทึก</strong> ทีละ 20 รูปได้ทั้ง 2 แบบครับ</span>`
+        : `<span>💡 <strong>${count} photos</strong> (&gt;20) — <strong>ZIP</strong> recommended, or tap <strong>Save</strong> in batches of 20.</span>`;
     } else {
-      // <= 20 photos: recommend direct Save to Photos/Gallery as primary, while still allowing ZIP
       btnPhotos.className = "tool-btn download-photos";
       btnZip.className = "tool-btn subtle-outline";
-      $("downloadPhotosLabel").textContent = state.lang === "th"
-        ? "บันทึกลงแอปโฟโต้"
-        : "Save to Photos";
+      $("downloadPhotosLabel").textContent = I18N[state.lang].btnSave;
       $("downloadHint").innerHTML = count > 0
         ? (state.lang === "th"
-            ? `<span>📱 ≤ 20 รูป: กด <strong>"บันทึกลงแอปโฟโต้"</strong> เพื่อบันทึกลงแกลเลอรีมือถือโดยตรง หรือเลือกดาวน์โหลดเป็น <strong>.zip</strong> ก็ได้ครับ</span>`
-            : `<span>📱 ≤ 20 photos: tap <strong>"Save to Photos"</strong> for your phone gallery, or choose <strong>.zip</strong>.</span>`)
+            ? `<span>📱 ≤ 20 รูป: กด <strong>"บันทึก"</strong> เพื่อเก็บลงคลังภาพมือถือโดยตรง หรือเลือก <strong>ดาวน์โหลด .zip</strong> ได้ทั้ง 2 แบบครับ</span>`
+            : `<span>📱 ≤ 20 photos: tap <strong>"Save"</strong> to save straight to Photos/Gallery, or choose <strong>Download .zip</strong>.</span>`)
         : (state.lang === "th"
-            ? `<span>แตะที่รูปเพื่อเลือกภาพที่ต้องการดาวน์โหลดครับ</span>`
-            : `<span>Tap photos to select which ones to download.</span>`);
+            ? `<span>แตะที่รูปเพื่อเลือกภาพที่ต้องการบันทึกครับ</span>`
+            : `<span>Tap photos to select which ones to save.</span>`);
     }
 
     btnPhotos.disabled = state.isDownloading || count === 0;
     btnZip.disabled = state.isDownloading || count === 0;
   }
 
+  function updateLightboxHeader() {
+    const p = state.photos[state.lightboxIdx];
+    if (!p) return;
+    $("lightboxTitle").textContent = state.lang === "th"
+      ? `ภาพที่ ${state.lightboxIdx + 1} / ${state.photos.length} (${(p.score * 100).toFixed(1)}%)`
+      : `Photo ${state.lightboxIdx + 1} / ${state.photos.length} (${(p.score * 100).toFixed(1)}%)`;
+  }
+
   function openLightbox(idx) {
     state.lightboxIdx = idx;
     const p = state.photos[idx];
     if (!p) return;
-    $("lightboxTitle").textContent = `ภาพที่ ${idx + 1} / ${state.photos.length} (${(p.score * 100).toFixed(1)}%)`;
+    updateLightboxHeader();
     $("lightboxImg").src = p.preview_url;
     $("btnPrevPhoto").disabled = idx <= 0;
     $("btnNextPhoto").disabled = idx >= state.photos.length - 1;
@@ -1300,31 +1410,86 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
-  async function saveFilesToPhotosOrDisk(files, forceDirectDownload = false) {
-    if (!forceDirectDownload && navigator.share && navigator.canShare) {
-      try {
-        if (navigator.canShare({ files })) {
-          await navigator.share({
-            files,
-            title: `CE DENT CMU (${files.length} photos)`,
-          });
-          return "shared";
-        }
-      } catch (err) {
-        if (err && err.name === "AbortError") {
-          return "cancelled";
-        }
-      }
-    }
-    // Fallback for desktop / browsers without multi-file Web Share: download each real .jpg file sequentially
+  async function downloadFilesSequentially(files) {
     for (let i = 0; i < files.length; i++) {
       triggerBlobDownload(files[i], files[i].name);
       if (i < files.length - 1) {
         await new Promise((r) => setTimeout(r, 280));
       }
     }
+  }
+
+  function openShareReadyModal(files, onDone) {
+    state.pendingShareFiles = files;
+    state.pendingShareOnDone = onDone;
+    $("shareReadyDesc").textContent = state.lang === "th"
+      ? `เตรียมไฟล์ภาพต้นฉบับครบ ${files.length} รูปแล้ว กดปุ่มด้านล่างแล้วเลือก "บันทึกรูปภาพ ${files.length} รูป" เพื่อเก็บลงเครื่องครับ`
+      : `${files.length} full-resolution photos are ready. Tap below and choose "Save ${files.length} Images" to save to Photos.`;
+    $("confirmShareLabel").textContent = state.lang === "th"
+      ? `บันทึก ${files.length} รูปตอนนี้`
+      : `Save ${files.length} Photos Now`;
+    $("shareReadyDialog").showModal();
+  }
+
+  async function saveFilesToPhotosOrDisk(files, forceDirectDownload = false, onShareDone = null) {
+    if (!forceDirectDownload && navigator.share && navigator.canShare) {
+      let canShareFiles = false;
+      try {
+        canShareFiles = navigator.canShare({ files });
+      } catch {
+        canShareFiles = false;
+      }
+      if (canShareFiles) {
+        try {
+          await navigator.share({
+            files,
+            title: `CE DENT CMU (${files.length} photos)`,
+          });
+          return "shared";
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            return "cancelled";
+          }
+          // iOS Safari transient activation expired after slow fetch -> prompt 1-tap fresh gesture modal!
+          if (err && err.name === "NotAllowedError") {
+            openShareReadyModal(files, onShareDone);
+            return "deferred_modal";
+          }
+        }
+      }
+    }
+    await downloadFilesSequentially(files);
     return "downloaded";
   }
+
+  $("btnConfirmShareNow").addEventListener("click", async () => {
+    const files = state.pendingShareFiles;
+    const onDone = state.pendingShareOnDone;
+    $("shareReadyDialog").close();
+    state.pendingShareFiles = null;
+    state.pendingShareOnDone = null;
+    if (!files || !files.length) return;
+    try {
+      await navigator.share({ files, title: `CE DENT CMU (${files.length} photos)` });
+      if (onDone) onDone("shared");
+    } catch (err) {
+      if (!err || err.name !== "AbortError") {
+        await downloadFilesSequentially(files);
+        if (onDone) onDone("downloaded");
+      }
+    }
+  });
+
+  $("btnFallbackDirectFiles").addEventListener("click", async () => {
+    const files = state.pendingShareFiles;
+    const onDone = state.pendingShareOnDone;
+    $("shareReadyDialog").close();
+    state.pendingShareFiles = null;
+    state.pendingShareOnDone = null;
+    if (!files || !files.length) return;
+    await downloadFilesSequentially(files);
+    if (onDone) onDone("downloaded");
+  });
 
   async function handleSavePhotosBatch() {
     const targets = getTargetPhotos();
@@ -1341,34 +1506,64 @@
     state.isDownloading = true;
     updateSelectionUi();
 
-    try {
-      const files = [];
-      for (let i = 0; i < batch.length; i++) {
-        showStatus("loading", `กำลังเตรียมไฟล์ภาพ ${i + 1} / ${batch.length} สำหรับบันทึกลงแอปโฟโต้...`);
-        const file = await fetchImageAsFile(batch[i], start + i + 1);
-        files.push(file);
-      }
-
-      const mode = await saveFilesToPhotosOrDisk(files, false);
+    const onFinish = (mode) => {
+      const nextOffset = start + batch.length;
       if (mode === "shared") {
-        const nextOffset = start + batch.length;
         if (targets.length > MAX_DIRECT_PHOTOS && nextOffset < targets.length) {
           state.photoBatchOffset = nextOffset;
           showStatus(
             "success",
-            `✅ เตรียมชุดที่ ${start + 1}–${nextOffset} เรียบร้อย! กดปุ่มเดิมอีกครั้งเพื่อบันทึกชุดถัดไป (${nextOffset + 1}–${Math.min(targets.length, nextOffset + MAX_DIRECT_PHOTOS)}) หรือเลือกดาวน์โหลด .zip ได้เลยครับ`
+            state.lang === "th"
+              ? `✅ บันทึกชุดที่ ${start + 1}–${nextOffset} เรียบร้อย! กดปุ่ม "บันทึก" อีกครั้งเพื่อต่อชุดถัดไป (${nextOffset + 1}–${Math.min(targets.length, nextOffset + MAX_DIRECT_PHOTOS)}) หรือเลือก .zip ได้ครับ`
+              : `✅ Saved ${start + 1}–${nextOffset}! Tap "Save" again for the next batch or choose .zip.`
           );
         } else {
           state.photoBatchOffset = 0;
-          showStatus("success", `✅ เลือก "บันทึกรูปภาพ ${files.length} รูป (Save ${files.length} Images)" เพื่อเก็บเข้าแอปโฟโต้/แกลเลอรีได้เลยครับ`);
+          showStatus(
+            "success",
+            state.lang === "th"
+              ? `✅ บันทึกภาพ ${batch.length} รูปเรียบร้อยครับ`
+              : `✅ Saved ${batch.length} photos!`
+          );
         }
       } else if (mode === "downloaded") {
-        showStatus("success", `✅ ดาวน์โหลดไฟล์ภาพต้นฉบับ ${files.length} รูป (.jpg) เรียบร้อยแล้วครับ`);
+        if (targets.length > MAX_DIRECT_PHOTOS && nextOffset < targets.length) {
+          state.photoBatchOffset = nextOffset;
+        } else {
+          state.photoBatchOffset = 0;
+        }
+        showStatus(
+          "success",
+          state.lang === "th"
+            ? `✅ บันทึกไฟล์ภาพต้นฉบับ ${batch.length} รูป (.jpg) เรียบร้อยแล้วครับ`
+            : `✅ Downloaded ${batch.length} original .jpg photos!`
+        );
+      } else {
+        hideStatus();
+      }
+      updateSelectionUi();
+    };
+
+    try {
+      const files = [];
+      for (let i = 0; i < batch.length; i++) {
+        showStatus("loading", state.lang === "th"
+          ? `กำลังเตรียมไฟล์ภาพ ${i + 1} / ${batch.length} เพื่อบันทึก...`
+          : `Preparing photo ${i + 1} / ${batch.length} to save...`);
+        const file = await fetchImageAsFile(batch[i], start + i + 1);
+        files.push(file);
+      }
+
+      const mode = await saveFilesToPhotosOrDisk(files, false, onFinish);
+      if (mode !== "deferred_modal") {
+        onFinish(mode);
       } else {
         hideStatus();
       }
     } catch (err) {
-      showStatus("error", `⚠️ ไม่สามารถดึงไฟล์ภาพได้ (${err.message || "network error"}) กรุณาลองใหม่อีกครั้งครับ`);
+      showStatus("error", state.lang === "th"
+        ? `⚠️ ไม่สามารถดึงไฟล์ภาพได้ (${err.message || "network error"}) กรุณาลองใหม่อีกครั้งครับ`
+        : `⚠️ Could not fetch photos (${err.message || "network error"}). Please try again.`);
     } finally {
       state.isDownloading = false;
       updateSelectionUi();
@@ -1381,7 +1576,9 @@
 
     state.isDownloading = true;
     updateSelectionUi();
-    showStatus("loading", `กำลังรวมไฟล์ต้นฉบับ ${targets.length} รูป เป็นไฟล์ .zip ...`);
+    showStatus("loading", state.lang === "th"
+      ? `กำลังดึงไฟล์ต้นฉบับ ${targets.length} รูป และรวมเป็นไฟล์ .zip (อาจใช้เวลา 20–60 วินาทีตามจำนวนภาพครับ)...`
+      : `Bundling ${targets.length} original photos into .zip (may take 20–60s)...`);
 
     try {
       const resp = await fetch(`${API_BASE}/api/v1/public/download-zip/${encodeURIComponent(state.token)}`, {
@@ -1392,9 +1589,13 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const blob = await resp.blob();
       triggerBlobDownload(blob, `${state.eventId || "event"}_${targets.length}_photos.zip`);
-      showStatus("success", `✅ ดาวน์โหลดไฟล์ .zip (${targets.length} รูป) เรียบร้อยแล้วครับ`);
+      showStatus("success", state.lang === "th"
+        ? `✅ ดาวน์โหลดไฟล์ .zip (${targets.length} รูป) เรียบร้อยแล้วครับ`
+        : `✅ Downloaded .zip (${targets.length} photos)!`);
     } catch (err) {
-      showStatus("error", `⚠️ ไม่สามารถสร้างไฟล์ .zip ได้ (${err.message || "error"}) กรุณาลองใหม่อีกครั้งครับ`);
+      showStatus("error", state.lang === "th"
+        ? `⚠️ ไม่สามารถสร้างไฟล์ .zip ได้ (${err.message || "error"}) กรุณาลองใหม่อีกครั้งครับ`
+        : `⚠️ Could not build .zip (${err.message || "error"}). Please try again.`);
     } finally {
       state.isDownloading = false;
       updateSelectionUi();
@@ -1475,7 +1676,8 @@
     state.selectMode = !state.selectMode;
     state.photoBatchOffset = 0;
     if (!state.selectMode) state.selectedIds.clear();
-    renderGallery();
+    syncGallerySelectionDom();
+    updateSelectionUi();
   });
 
   $("btnSelectAll").addEventListener("click", () => {
@@ -1485,7 +1687,8 @@
     } else {
       for (const p of state.photos) state.selectedIds.add(p.photo_id);
     }
-    renderGallery();
+    syncGallerySelectionDom();
+    updateSelectionUi();
   });
 
   $("btnDownloadPhotos").addEventListener("click", handleSavePhotosBatch);
@@ -1496,15 +1699,15 @@
     if (!p) return;
     const btn = $("btnSaveSingleToPhotos");
     btn.disabled = true;
-    const origLabel = btn.textContent;
-    btn.textContent = "กำลังเตรียมภาพ...";
+    const origHtml = btn.innerHTML;
+    btn.textContent = state.lang === "th" ? "กำลังเตรียม..." : "Preparing...";
     try {
       const file = await fetchImageAsFile(p, state.lightboxIdx + 1);
       await saveFilesToPhotosOrDisk([file], false);
     } catch {
-      alert("ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองใหม่อีกครั้งครับ");
+      alert(state.lang === "th" ? "ไม่สามารถบันทึกภาพได้ กรุณาลองใหม่อีกครั้งครับ" : "Could not save photo. Please try again.");
     } finally {
-      btn.textContent = origLabel;
+      btn.innerHTML = origHtml;
       btn.disabled = false;
     }
   });
@@ -1514,15 +1717,15 @@
     if (!p) return;
     const btn = $("btnDownloadSingleFile");
     btn.disabled = true;
-    const origLabel = btn.textContent;
-    btn.textContent = "กำลังโหลด...";
+    const origHtml = btn.innerHTML;
+    btn.textContent = state.lang === "th" ? "กำลังโหลด..." : "Downloading...";
     try {
       const file = await fetchImageAsFile(p, state.lightboxIdx + 1);
       await saveFilesToPhotosOrDisk([file], true);
     } catch {
-      alert("ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองใหม่อีกครั้งครับ");
+      alert(state.lang === "th" ? "ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองใหม่อีกครั้งครับ" : "Could not download photo. Please try again.");
     } finally {
-      btn.textContent = origLabel;
+      btn.innerHTML = origHtml;
       btn.disabled = false;
     }
   });
