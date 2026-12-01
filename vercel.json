@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/config.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/portal/(.*)", "destination": "/index.html" },
+    { "source": "/gallery/(.*)", "destination": "/index.html" }
+  ]
+}

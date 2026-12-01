@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>CE DENT CMU • ค้นหาภาพงานประชุมด้วยใบหน้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-deep: #1b1035;
+    --bg-mid: #2b1854;
+    --bg-glow: #5b21b6;
+    --gold: #eab308;
+    --gold-soft: #fef08a;
+    --surface: rgba(255, 255, 255, 0.10);
+    --surface-strong: rgba(255, 255, 255, 0.16);
+    --border: rgba(255, 255, 255, 0.20);
+    --text-main: #f8fafc;
+    --text-muted: #d8c8f5;
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-main);
+    background:
+      radial-gradient(900px 620px at 12% 8%, rgba(124, 58, 237, 0.36), transparent 65%),
+      radial-gradient(760px 540px at 88% 18%, rgba(234, 179, 8, 0.16), transparent 60%),
+      linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #190d2e 100%);
+    padding: 20px 16px 116px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  /* ===== Top Brand Bar ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid var(--border);
+    padding: 8px 16px 8px 10px;
+    border-radius: var(--radius-pill);
+    backdrop-filter: blur(12px);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6d28d9 0%, #eab308 100%);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: #1b1035;
+    flex-shrink: 0;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .brand-sub {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .event-picker-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .event-select {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 9px 34px 9px 14px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    max-width: 290px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23E9D5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .event-select option {
+    background: #1f123d;
+    color: #fff;
+  }
+
+  /* ===== Hero Search Card ===== */
+  .hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 0 28px;
+  }
+  .hero-card {
+    width: 100%;
+    max-width: 520px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-xl);
+    padding: 34px 26px 28px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(10, 4, 24, 0.42);
+    backdrop-filter: blur(18px);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #a855f7 0%, #eab308 50%, #38bdf8 100%);
+  }
+  .event-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(234, 179, 8, 0.16);
+    border: 1px solid rgba(254, 240, 138, 0.35);
+    color: var(--gold-soft);
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+  }
+
+  .scan-emblem {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 18px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(124, 58, 237, 0.45), rgba(76, 29, 149, 0.65));
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 14px 32px rgba(15, 6, 36, 0.45);
+  }
+  .hero-title {
+    font-size: clamp(1.22rem, 3vw, 1.48rem);
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .hero-desc {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 440px) {
+    .action-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%);
+    color: #2e1065;
+    box-shadow: 0 10px 24px rgba(15, 6, 36, 0.30);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(15, 6, 36, 0.40);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+    color: #2e1065;
+    box-shadow: 0 10px 24px rgba(15, 6, 36, 0.30);
+  }
+  .btn-secondary:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled,
+  .btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .help-pill {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ede9fe;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .help-pill:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .status-banner {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    display: none;
+    text-align: left;
+  }
+  .status-banner.show {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .status-banner.loading {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #e0f2fe;
+  }
+  .status-banner.error {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(248, 113, 113, 0.42);
+    color: #fee2e2;
+  }
+  .status-banner.success {
+    background: rgba(34, 197, 94, 0.18);
+    border: 1px solid rgba(74, 222, 128, 0.40);
+    color: #dcfce7;
+  }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.30);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ===== Gallery Section ===== */
+  .gallery-section {
+    margin-top: 12px;
+    display: none;
+  }
+  .gallery-section.visible {
+    display: block;
+  }
+  .gallery-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    backdrop-filter: blur(12px);
+  }
+  .gallery-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+  .count-badge {
+    background: rgba(234, 179, 8, 0.22);
+    color: var(--gold-soft);
+    border: 1px solid rgba(254, 240, 138, 0.35);
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+  }
+  .gallery-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.80rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tool-btn.active {
+    background: #6d28d9;
+    border-color: #a78bfa;
+  }
+  .tool-btn.download-zip {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-color: rgba(167, 243, 208, 0.4);
+    font-weight: 600;
+  }
+  .tool-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 520px) {
+    .photo-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  }
+  .photo-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: rgba(255, 255, 255, 0.07);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .photo-card:hover {
+    transform: translateY(-2px);
+  }
+  .photo-card.selected {
+    border-color: #facc15;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+  }
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .score-tag {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    background: rgba(17, 7, 36, 0.72);
+    backdrop-filter: blur(6px);
+    color: #f3e8ff;
+    font-size: 0.70rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .check-circle {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: rgba(15, 7, 30, 0.45);
+    display: none;
+    place-items: center;
+    color: #1b1035;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+  .select-mode .check-circle {
+    display: grid;
+  }
+  .photo-card.selected .check-circle {
+    background: #facc15;
+    border-color: #facc15;
+  }
+
+  /* ===== Bottom Floating Navigation Bar (Strict 5-Column Symmetry) ===== */
+  .bottom-dock {
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(calc(100vw - 28px), 416px);
+    height: 68px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    color: #2e1065;
+    border-radius: var(--radius-pill);
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 72px 1fr 1fr;
+    align-items: center;
+    box-shadow:
+      0 18px 40px rgba(10, 4, 24, 0.46),
+      0 2px 8px rgba(10, 4, 24, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    z-index: 40;
+  }
+  .dock-btn {
+    position: relative;
+    height: 52px;
+    background: transparent;
+    border: none;
+    color: #645384;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  .dock-btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .dock-btn:hover {
+    color: #4c1d95;
+    background: rgba(109, 40, 217, 0.08);
+  }
+  .dock-btn:active {
+    transform: scale(0.96);
+  }
+  .dock-btn.is-active {
+    color: #4c1d95;
+  }
+  .dock-btn.is-active::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    width: 16px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: #6d28d9;
+  }
+  .dock-fab-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .dock-fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    background: linear-gradient(145deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow:
+      0 10px 22px rgba(76, 29, 149, 0.42),
+      0 0 0 1px rgba(109, 40, 217, 0.16);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .dock-fab:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow:
+      0 14px 26px rgba(76, 29, 149, 0.50),
+      0 0 0 1px rgba(109, 40, 217, 0.24);
+  }
+  .dock-fab:active {
+    transform: scale(0.96);
+  }
+
+  /* ===== Native Modal Dialogs (modern-web-guidance compliant) ===== */
+  dialog {
+    margin: auto;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    background: #201240;
+    color: #f8fafc;
+    padding: 0;
+    max-width: min(92vw, 520px);
+    width: 100%;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+  }
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgba(10, 4, 24, 0.72);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .dlg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .dlg-header h1 {
+    font-size: 1.04rem;
+    font-weight: 700;
+  }
+  .dlg-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .dlg-body {
+    padding: 18px 20px 22px;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #e9d5ff;
+  }
+  .tip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tip-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .tip-box strong {
+    display: block;
+    color: #fef08a;
+    font-size: 0.84rem;
+    margin-bottom: 2px;
+  }
+  .tip-box span {
+    font-size: 0.76rem;
+    color: #ddd6fe;
+  }
+
+  /* Camera Modal */
+  .camera-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 56vh;
+    background: #0d061c;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .camera-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+  }
+  .face-guide-oval {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 56%;
+    aspect-ratio: 3 / 4;
+    border: 2.5px dashed rgba(253, 224, 71, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 0 0 999px rgba(10, 4, 24, 0.36);
+    pointer-events: none;
+  }
+  .camera-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .camera-actions button {
+    flex: 1;
+  }
+
+  /* Lightbox Modal */
+  #lightboxDialog {
+    max-width: min(94vw, 820px);
+    background: #120926;
+  }
+  .lightbox-media {
+    background: #090414;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    max-height: 68vh;
+  }
+  .lightbox-media img {
+    max-width: 100%;
+    max-height: 64vh;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .lightbox-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-wrap: wrap;
+  }
+  .nav-group {
+    display: flex;
+    gap: 8px;
+  }
+  .hidden-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Brand + Event Picker -->
+    <header class="topbar">
+      <div class="brand-pill">
+        <div class="brand-mark">CE</div>
+        <div class="brand-text">
+          <span class="brand-title">CE DENT CMU</span>
+          <span class="brand-sub" data-i18n="brandSub">Event Photo AI Search</span>
+        </div>
+      </div>
+
+      <div class="event-picker-wrap">
+        <label for="eventSelect" class="hidden-input">เลือกงานอีเวนต์</label>
+        <select id="eventSelect" class="event-select" aria-label="เลือกงานอีเวนต์">
+          <option value="">กำลังโหลดรายการงาน...</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Centered Face Search Card -->
+    <main>
+      <section class="hero-section" id="searchSection">
+        <div class="hero-card">
+          <div class="event-chip">
+            <span class="chip-dot"></span>
+            <span id="eventMetaChip">Dent CMU Implant Forum 2026</span>
+          </div>
+
+          <div class="scan-emblem" aria-hidden="true">
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+              <path d="M10 20V14C10 11.79 11.79 10 14 10H20" stroke="#FDE047" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M54 20V14C54 11.79 52.21 10 50 10H44" stroke="#FDE047" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M10 44V50C10 52.21 11.79 54 14 54H20" stroke="#FDE047" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M54 44V50C54 52.21 52.21 54 50 54H44" stroke="#FDE047" stroke-width="4.2" stroke-linecap="round"/>
+              <circle cx="32" cy="25.5" r="8" stroke="#FFFFFF" stroke-width="3.8"/>
+              <path d="M20 45.5C22 39.5 26.5 36.8 32 36.8C37.5 36.8 42 39.5 44 45.5" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroTitle">เลือกวิธีค้นหาภาพด้วยใบหน้า</h1>
+          <p class="hero-desc" data-i18n="heroDesc">ถ่ายภาพเซลฟี่หน้าตรง หรือนำเข้าภาพถ่ายของคุณ เพื่อค้นหารูปภาพภายในงานประชุม</p>
+
+          <div class="action-row">
+            <button type="button" id="btnTakePhoto" class="btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span data-i18n="btnCamera">ถ่ายภาพใบหน้า</span>
+            </button>
+
+            <button type="button" id="btnUploadPhoto" class="btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                <path d="m21 15-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="btnUpload">นำเข้าภาพถ่าย</span>
+            </button>
+          </div>
+
+          <input id="cameraFileInput" class="hidden-input" type="file" accept="image/*" capture="user" />
+          <input id="uploadFileInput" class="hidden-input" type="file" accept="image/*" />
+
+          <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" id="btnOpenHelp" class="help-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.1-2.5 3.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="12" cy="17.2" r="1" fill="currentColor"/>
+          </svg>
+          <span data-i18n="btnHelp">วิธีการค้นหา</span>
+        </button>
+      </section>
+
+      <!-- Matched Results Gallery -->
+      <section class="gallery-section" id="gallerySection">
+        <div class="gallery-bar">
+          <div class="gallery-heading">
+            <span data-i18n="galleryTitle">อัลบั้มภาพของคุณ</span>
+            <span id="resultCountBadge" class="count-badge">0 รูป</span>
+          </div>
+          <div class="gallery-tools">
+            <button type="button" id="btnToggleSelect" class="tool-btn">✓ <span data-i18n="btnSelect">เลือกรูป</span></button>
+            <button type="button" id="btnSelectAll" class="tool-btn" style="display:none;" data-i18n="btnSelectAll">เลือกทั้งหมด</button>
+            <button type="button" id="btnDownloadZip" class="tool-btn download-zip" style="display:none;" disabled>
+              ⬇ <span data-i18n="btnDownloadZip">ดาวน์โหลด .zip</span> (<span id="selectedCount">0</span>)
+            </button>
+          </div>
+        </div>
+        <div id="photoGrid" class="photo-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Bottom Dock (Symmetric 5-Column Grid + Vector Icons) -->
+  <nav class="bottom-dock" aria-label="เมนูหลัก">
+    <button type="button" class="dock-btn" id="dockGallery">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
+        <path d="m21 16-4.8-4.8a1.2 1.2 0 0 0-1.7 0L7 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span data-i18n="dockGallery">ผลลัพธ์</span>
+    </button>
+
+    <button type="button" class="dock-btn is-active" id="dockSearch">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span data-i18n="dockSearch">ค้นหา</span>
+    </button>
+
+    <div class="dock-fab-slot">
+      <button type="button" class="dock-fab" id="dockCamera" aria-label="ถ่ายภาพใบหน้า">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 8.5V6.5a2 2 0 0 1 2-2h2M19.5 8.5V6.5a2 2 0 0 0-2-2h-2M4.5 15.5v2a2 2 0 0 0 2 2h2M19.5 15.5v2a2 2 0 0 1-2 2h-2" stroke="#FDE047" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="12" cy="10.2" r="2.9" stroke="#FFFFFF" stroke-width="1.9"/>
+          <path d="M7.8 16.8c.9-2 2.3-3 4.2-3s3.3 1 4.2 3" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <button type="button" class="dock-btn" id="dockHelp">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.8c0 1.6-2.4 2-2.4 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <circle cx="12" cy="17.1" r="1" fill="currentColor"/>
+      </svg>
+      <span data-i18n="dockHelp">วิธีใช้</span>
+    </button>
+
+    <button type="button" class="dock-btn" id="dockLang">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
+        <ellipse cx="12" cy="12" rx="3.8" ry="9" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M3.5 9.2h17M3.5 14.8h17" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+      <span id="langLabel">EN</span>
+    </button>
+  </nav>
+
+  <!-- Modal 1: How to Search & Privacy -->
+  <dialog id="helpDialog" closedby="any" aria-labelledby="helpDialogTitle">
+    <div class="dlg-header">
+      <h1 id="helpDialogTitle" data-i18n="helpTitle">เคล็ดลับค้นหาภาพให้แม่นยำ &amp; ความเป็นส่วนตัว</h1>
+      <form method="dialog">
+        <button type="submit" class="dlg-close" aria-label="ปิดหน้าต่าง" autofocus>✕</button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <div class="tip-grid">
+        <div class="tip-box">
+          <strong>1. หน้าตรงชัดเจน</strong>
+          <span>มองตรงกล้อง เห็นใบหน้าครบถ้วน</span>
+        </div>
+        <div class="tip-box">
+          <strong>2. แสงสว่างเพียงพอ</strong>
+          <span>ไม่ย้อนแสง ภาพไม่มืดหรือเบลอ</span>
+        </div>
+        <div class="tip-box">
+          <strong>3. ไม่สวมหน้ากาก</strong>
+          <span>ไม่ใส่แมสก์หรือแว่นตากันแดด</span>
+        </div>
+        <div class="tip-box">
+          <strong>4. ถ่ายภาพคนเดียว</strong>
+          <span>1 ภาพต่อ 1 ใบหน้าเท่านั้น</span>
+        </div>
+      </div>
+      <p style="font-size:0.80rem; color:#c4b5fd;">
+        🔒 <strong>ความเป็นส่วนตัว (PDPA):</strong> ระบบประมวลผลใบหน้าเพื่อค้นหาเฉพาะภาพที่มีคุณปรากฏอยู่ในงานประชุมเท่านั้น ไม่เปิดเผยภาพของผู้อื่น และไม่บันทึกไฟล์เซลฟี่ของคุณไว้บนเซิร์ฟเวอร์ครับ
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Modal 2: Live Camera Selfie Capture -->
+  <dialog id="cameraDialog" closedby="any" aria-labelledby="cameraDialogTitle">
+    <div class="dlg-header">
+      <h1 id="cameraDialogTitle" data-i18n="camTitle">จัดใบหน้าให้อยู่ในกรอบแล้วกดถ่าย</h1>
+      <form method="dialog">
+        <button type="submit" class="dlg-close" aria-label="ปิดกล้อง">✕</button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <div class="camera-stage">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div class="face-guide-oval" aria-hidden="true"></div>
+      </div>
+      <canvas id="cameraCanvas" hidden></canvas>
+      <div class="camera-actions">
+        <button type="button" id="btnSnapPhoto" class="btn-secondary" autofocus>📷 <span data-i18n="btnSnap">ถ่ายภาพและค้นหา</span></button>
+        <button type="button" id="btnUseNativeCamera" class="tool-btn">สลับใช้กล้องมือถือ</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Photo Lightbox -->
+  <dialog id="lightboxDialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="dlg-header">
+      <h1 id="lightboxTitle">ภาพถ่าย</h1>
+      <form method="dialog">
+        <button type="submit" class="dlg-close" aria-label="ปิดภาพขยาย" autofocus>✕</button>
+      </form>
+    </div>
+    <div class="lightbox-media">
+      <img id="lightboxImg" alt="ภาพถ่ายที่ค้นพบ" />
+    </div>
+    <div class="lightbox-footer">
+      <div class="nav-group">
+        <button type="button" id="btnPrevPhoto" class="tool-btn">← ก่อนหน้า</button>
+        <button type="button" id="btnNextPhoto" class="tool-btn">ถัดไป →</button>
+      </div>
+      <a id="btnDownloadOriginal" class="btn-secondary" style="padding:10px 18px; text-decoration:none; font-size:0.84rem;" download>
+        ⬇ ดาวน์โหลดภาพต้นฉบับ
+      </a>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+  const DEFAULT_EVENT_ID = "ce_neo_hexa_2026_dec2";
+  const INJECTED_API_BASE = "https://widely-rss-webcams-bookmarks.trycloudflare.com";
+  const urlParams = new URLSearchParams(window.location.search);
+  const pathMatch = /^\/(?:portal|gallery)\/([^/?#]+)/i.exec(window.location.pathname || "");
+  let API_BASE = (urlParams.get("api") || INJECTED_API_BASE || "").replace(/\/+$/, "");
+
+  const state = {
+    lang: "th",
+    events: [],
+    eventId: urlParams.get("event_id") || (pathMatch ? decodeURIComponent(pathMatch[1]) : "") || DEFAULT_EVENT_ID || "",
+    token: "",
+    photos: [],
+    selectMode: false,
+    selectedIds: new Set(),
+    lightboxIdx: 0,
+    mediaStream: null,
+  };
+
+  const I18N = {
+    th: {
+      brandSub: "ค้นหาภาพงานประชุมด้วย AI",
+      heroTitle: "เลือกวิธีค้นหาภาพด้วยใบหน้า",
+      heroDesc: "ถ่ายภาพเซลฟี่หน้าตรง หรือนำเข้าภาพถ่ายของคุณ เพื่อค้นหารูปภาพภายในงานประชุม",
+      btnCamera: "ถ่ายภาพใบหน้า",
+      btnUpload: "นำเข้าภาพถ่าย",
+      btnHelp: "วิธีการค้นหา",
+      galleryTitle: "อัลบั้มภาพของคุณ",
+      btnSelect: "เลือกรูป",
+      btnSelectAll: "เลือกทั้งหมด",
+      btnDownloadZip: "ดาวน์โหลด .zip",
+      dockGallery: "ผลลัพธ์",
+      dockSearch: "ค้นหา",
+      dockHelp: "วิธีใช้",
+      helpTitle: "เคล็ดลับค้นหาภาพให้แม่นยำ & ความเป็นส่วนตัว",
+      camTitle: "จัดใบหน้าให้อยู่ในกรอบแล้วกดถ่าย",
+      btnSnap: "ถ่ายภาพและค้นหา",
+    },
+    en: {
+      brandSub: "Event Photo AI Search",
+      heroTitle: "Find Your Event Photos by Face",
+      heroDesc: "Take a front-facing selfie or upload a photo to find all your moments from the conference.",
+      btnCamera: "Take Selfie",
+      btnUpload: "Import Photo",
+      btnHelp: "How to Search",
+      galleryTitle: "Your Matched Photos",
+      btnSelect: "Select",
+      btnSelectAll: "Select All",
+      btnDownloadZip: "Download .zip",
+      dockGallery: "Results",
+      dockSearch: "Search",
+      dockHelp: "Guide",
+      helpTitle: "Selfie Tips & Privacy (PDPA)",
+      camTitle: "Center your face inside the oval",
+      btnSnap: "Capture & Search",
+    },
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  // Safari fallback for <dialog closedby="any"> per modern-web-guidance
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e, dlg) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+      let pressedOutside = false;
+      dlg.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e, dlg); });
+      dlg.addEventListener("pointerup", (e) => { if (pressedOutside && isOutside(e, dlg)) dlg.close(); });
+    }
+  }
+  for (const dlg of document.querySelectorAll("dialog")) {
+    dlg.addEventListener("close", () => { dlg.returnValue = ""; });
+  }
+
+  function applyLang() {
+    const dict = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    for (const el of document.querySelectorAll("[data-i18n]")) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    }
+    $("langLabel").textContent = state.lang === "th" ? "EN" : "TH";
+  }
+
+  function showStatus(kind, htmlMsg) {
+    const box = $("statusBanner");
+    box.className = `status-banner show ${kind}`;
+    box.innerHTML = kind === "loading"
+      ? `<div class="spinner" aria-hidden="true"></div><div>${htmlMsg}</div>`
+      : `<div>${htmlMsg}</div>`;
+  }
+
+  function hideStatus() {
+    $("statusBanner").className = "status-banner";
+  }
+
+  function updateEventChip() {
+    const ev = state.events.find((e) => e.event_id === state.eventId);
+    if (ev) {
+      const statusText = ev.is_ended
+        ? `ค้นหาย้อนหลังได้อีก ${Math.max(0, ev.days_left ?? 0)} วัน`
+        : `${ev.indexed_photos} รูปในคลัง`;
+      $("eventMetaChip").textContent = `${ev.name} • ${statusText}`;
+    } else {
+      $("eventMetaChip").textContent = "CE DENT CMU Event Gallery";
+    }
+  }
+
+  async function loadEvents() {
+    try {
+      const resp = await fetch(`${API_BASE}/api/v1/public/events`, { cache: "no-store" });
+      if (!resp.ok) throw new Error("Cannot load events");
+      const data = await resp.json();
+      state.events = Array.isArray(data.events) ? data.events : [];
+      const sel = $("eventSelect");
+      sel.innerHTML = "";
+      if (state.events.length === 0) {
+        sel.innerHTML = `<option value="">ยังไม่มีงานอีเวนต์ที่เปิดอยู่</option>`;
+        updateEventChip();
+        return;
+      }
+      for (const ev of state.events) {
+        const opt = document.createElement("option");
+        opt.value = ev.event_id;
+        opt.textContent = ev.name;
+        sel.appendChild(opt);
+      }
+      if (!state.eventId || !state.events.some((e) => e.event_id === state.eventId)) {
+        state.eventId = state.events[0].event_id;
+      }
+      sel.value = state.eventId;
+      updateEventChip();
+    } catch (err) {
+      $("eventSelect").innerHTML = `<option value="${state.eventId || ""}">CE DENT CMU Event</option>`;
+      updateEventChip();
+    }
+  }
+
+  async function searchWithBlob(fileOrBlob, filename = "selfie.jpg") {
+    showStatus("loading", state.lang === "th"
+      ? "กำลังวิเคราะห์ใบหน้าและค้นหาภาพในอัลบั้มงานประชุม..."
+      : "Analyzing face and searching event photos...");
+    $("btnTakePhoto").disabled = true;
+    $("btnUploadPhoto").disabled = true;
+
+    try {
+      const fd = new FormData();
+      fd.append("event_id", state.eventId || "");
+      fd.append("file", fileOrBlob, filename);
+
+      const resp = await fetch(`${API_BASE}/api/v1/public/search`, {
+        method: "POST",
+        body: fd,
+      });
+      const data = await resp.json();
+
+      if (data.status === "ok_matched") {
+        state.token = data.token;
+        state.photos = data.photos || [];
+        state.selectedIds.clear();
+        state.selectMode = false;
+        showStatus("success", `✅ ${data.message}`);
+        renderGallery();
+        $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (data.status === "ok_no_match") {
+        state.photos = [];
+        $("gallerySection").classList.remove("visible");
+        showStatus("error", `ℹ️ ${data.message}`);
+      } else {
+        showStatus("error", `⚠️ ${data.message || "ไม่สามารถค้นหาภาพได้ กรุณาลองใหม่อีกครั้งครับ"}`);
+      }
+    } catch (err) {
+      showStatus("error", "⚠️ เชื่อมต่อเซิร์ฟเวอร์ AI ไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ");
+    } finally {
+      $("btnTakePhoto").disabled = false;
+      $("btnUploadPhoto").disabled = false;
+    }
+  }
+
+  function renderGallery() {
+    const sec = $("gallerySection");
+    const grid = $("photoGrid");
+    if (!state.photos.length) {
+      sec.classList.remove("visible");
+      return;
+    }
+    sec.classList.add("visible");
+    $("resultCountBadge").textContent = `${state.photos.length} ${state.lang === "th" ? "รูป" : "photos"}`;
+    grid.className = state.selectMode ? "photo-grid select-mode" : "photo-grid";
+    grid.innerHTML = "";
+
+    state.photos.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.className = state.selectedIds.has(p.photo_id) ? "photo-card selected" : "photo-card";
+      card.innerHTML = `
+        <img src="${p.preview_url}" alt="Event photo ${idx + 1}" loading="lazy" decoding="async" />
+        <span class="score-tag">${(p.score * 100).toFixed(0)}%</span>
+        <span class="check-circle">${state.selectedIds.has(p.photo_id) ? "✓" : ""}</span>
+      `;
+      card.addEventListener("click", () => {
+        if (state.selectMode) {
+          if (state.selectedIds.has(p.photo_id)) state.selectedIds.delete(p.photo_id);
+          else state.selectedIds.add(p.photo_id);
+          updateSelectionUi();
+          renderGallery();
+        } else {
+          openLightbox(idx);
+        }
+      });
+      grid.appendChild(card);
+    });
+    updateSelectionUi();
+  }
+
+  function updateSelectionUi() {
+    $("btnToggleSelect").classList.toggle("active", state.selectMode);
+    $("btnSelectAll").style.display = state.selectMode ? "inline-flex" : "none";
+    $("btnDownloadZip").style.display = state.selectMode ? "inline-flex" : "none";
+    $("selectedCount").textContent = String(state.selectedIds.size);
+    $("btnDownloadZip").disabled = state.selectedIds.size === 0;
+  }
+
+  function openLightbox(idx) {
+    state.lightboxIdx = idx;
+    const p = state.photos[idx];
+    if (!p) return;
+    $("lightboxTitle").textContent = `ภาพที่ ${idx + 1} / ${state.photos.length} (${(p.score * 100).toFixed(1)}%)`;
+    $("lightboxImg").src = p.preview_url;
+    $("btnDownloadOriginal").href = p.original_url;
+    $("btnPrevPhoto").disabled = idx <= 0;
+    $("btnNextPhoto").disabled = idx >= state.photos.length - 1;
+    if (!$("lightboxDialog").open) $("lightboxDialog").showModal();
+  }
+
+  function stopCameraStream() {
+    if (state.mediaStream) {
+      for (const track of state.mediaStream.getTracks()) track.stop();
+      state.mediaStream = null;
+    }
+    $("cameraVideo").srcObject = null;
+  }
+
+  async function openCameraFlow() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $("cameraFileInput").click();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 1280 } },
+        audio: false,
+      });
+      state.mediaStream = stream;
+      $("cameraVideo").srcObject = stream;
+      $("cameraDialog").showModal();
+    } catch {
+      $("cameraFileInput").click();
+    }
+  }
+
+  $("cameraDialog").addEventListener("close", stopCameraStream);
+
+  $("btnSnapPhoto").addEventListener("click", () => {
+    const video = $("cameraVideo");
+    const canvas = $("cameraCanvas");
+    if (!video.videoWidth) return;
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    $("cameraDialog").close();
+    canvas.toBlob((blob) => {
+      if (blob) searchWithBlob(blob, "camera_selfie.jpg");
+    }, "image/jpeg", 0.92);
+  });
+
+  $("btnUseNativeCamera").addEventListener("click", () => {
+    $("cameraDialog").close();
+    $("cameraFileInput").click();
+  });
+
+  $("btnTakePhoto").addEventListener("click", openCameraFlow);
+  $("dockCamera").addEventListener("click", openCameraFlow);
+  $("btnUploadPhoto").addEventListener("click", () => $("uploadFileInput").click());
+  $("btnOpenHelp").addEventListener("click", () => $("helpDialog").showModal());
+  $("dockHelp").addEventListener("click", () => $("helpDialog").showModal());
+
+  $("cameraFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (file) searchWithBlob(file, file.name);
+  });
+  $("uploadFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (file) searchWithBlob(file, file.name);
+  });
+
+  $("eventSelect").addEventListener("change", (e) => {
+    state.eventId = e.target.value;
+    updateEventChip();
+    hideStatus();
+  });
+
+  $("btnToggleSelect").addEventListener("click", () => {
+    state.selectMode = !state.selectMode;
+    if (!state.selectMode) state.selectedIds.clear();
+    renderGallery();
+  });
+
+  $("btnSelectAll").addEventListener("click", () => {
+    if (state.selectedIds.size === state.photos.length) {
+      state.selectedIds.clear();
+    } else {
+      for (const p of state.photos) state.selectedIds.add(p.photo_id);
+    }
+    renderGallery();
+  });
+
+  $("btnDownloadZip").addEventListener("click", async () => {
+    if (!state.token || state.selectedIds.size === 0) return;
+    const btn = $("btnDownloadZip");
+    btn.disabled = true;
+    try {
+      const resp = await fetch(`${API_BASE}/api/v1/public/download-zip/${encodeURIComponent(state.token)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_ids: Array.from(state.selectedIds) }),
+      });
+      if (!resp.ok) throw new Error("ZIP download failed");
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.eventId || "event"}_${state.selectedIds.size}_photos.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      showStatus("error", "⚠️ ไม่สามารถสร้างไฟล์ .zip ได้ กรุณาลองใหม่อีกครั้งครับ");
+    } finally {
+      btn.disabled = state.selectedIds.size === 0;
+    }
+  });
+
+  $("btnPrevPhoto").addEventListener("click", () => {
+    if (state.lightboxIdx > 0) openLightbox(state.lightboxIdx - 1);
+  });
+  $("btnNextPhoto").addEventListener("click", () => {
+    if (state.lightboxIdx < state.photos.length - 1) openLightbox(state.lightboxIdx + 1);
+  });
+
+  function setActiveDock(id) {
+    for (const btnId of ["dockGallery", "dockSearch"]) {
+      $(btnId).classList.toggle("is-active", btnId === id);
+    }
+  }
+
+  $("dockSearch").addEventListener("click", () => {
+    setActiveDock("dockSearch");
+    $("searchSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("dockGallery").addEventListener("click", () => {
+    if (state.photos.length) {
+      setActiveDock("dockGallery");
+      $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      showStatus("error", "ℹ️ กรุณาถ่ายภาพหรือนำเข้าภาพใบหน้าของคุณก่อน เพื่อดูผลลัพธ์ครับ");
+    }
+  });
+  $("dockLang").addEventListener("click", () => {
+    state.lang = state.lang === "th" ? "en" : "th";
+    applyLang();
+  });
+
+  async function bootstrap() {
+    applyLang();
+    if (!urlParams.get("api")) {
+      try {
+        const cfgResp = await fetch("/config.json", { cache: "no-store" });
+        if (cfgResp.ok) {
+          const cfg = await cfgResp.json();
+          if (cfg.api_base_url) API_BASE = String(cfg.api_base_url).replace(/\/+$/, "");
+          if (!urlParams.get("event_id") && !pathMatch && cfg.default_event_id) {
+            state.eventId = String(cfg.default_event_id);
+          }
+        }
+      } catch {}
+    }
+    await loadEvents();
+  }
+  bootstrap();
+})();
+</script>
+</body>
+</html>
