@@ -370,10 +370,35 @@
     background: #6d28d9;
     border-color: #a78bfa;
   }
+  .tool-btn.download-photos {
+    background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+    border-color: rgba(254, 240, 138, 0.6);
+    color: #2e1065;
+    font-weight: 700;
+  }
   .tool-btn.download-zip {
     background: linear-gradient(135deg, #10b981 0%, #059669 100%);
     border-color: rgba(167, 243, 208, 0.4);
+    color: #ffffff;
     font-weight: 600;
+  }
+  .tool-btn.subtle-outline {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #f8fafc;
+    font-weight: 600;
+  }
+  .download-hint {
+    width: 100%;
+    font-size: 0.76rem;
+    color: #e9d5ff;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .tool-btn:disabled {
     opacity: 0.45;
@@ -789,10 +814,14 @@
           <div class="gallery-tools">
             <button type="button" id="btnToggleSelect" class="tool-btn">✓ <span data-i18n="btnSelect">เลือกรูป</span></button>
             <button type="button" id="btnSelectAll" class="tool-btn" style="display:none;" data-i18n="btnSelectAll">เลือกทั้งหมด</button>
-            <button type="button" id="btnDownloadZip" class="tool-btn download-zip" style="display:none;" disabled>
-              ⬇ <span data-i18n="btnDownloadZip">ดาวน์โหลด .zip</span> (<span id="selectedCount">0</span>)
+            <button type="button" id="btnDownloadPhotos" class="tool-btn download-photos">
+              🖼️ <span id="downloadPhotosLabel">บันทึกลงแอปโฟโต้</span> (<span id="photosBtnCount">0</span>)
+            </button>
+            <button type="button" id="btnDownloadZip" class="tool-btn subtle-outline">
+              📦 <span data-i18n="btnDownloadZip">ดาวน์โหลด .zip</span> (<span id="zipBtnCount">0</span>)
             </button>
           </div>
+          <div id="downloadHint" class="download-hint"></div>
         </div>
         <div id="photoGrid" class="photo-grid"></div>
       </section>
@@ -917,9 +946,14 @@
         <button type="button" id="btnPrevPhoto" class="tool-btn">← ก่อนหน้า</button>
         <button type="button" id="btnNextPhoto" class="tool-btn">ถัดไป →</button>
       </div>
-      <a id="btnDownloadOriginal" class="btn-secondary" style="padding:10px 18px; text-decoration:none; font-size:0.84rem;" download>
-        ⬇ ดาวน์โหลดภาพต้นฉบับ
-      </a>
+      <div class="nav-group">
+        <button type="button" id="btnSaveSingleToPhotos" class="btn-secondary" style="padding:10px 16px; font-size:0.84rem;">
+          🖼️ บันทึกลงแอปโฟโต้
+        </button>
+        <button type="button" id="btnDownloadSingleFile" class="tool-btn" style="padding:10px 14px; font-size:0.82rem;">
+          ⬇ ไฟล์ .jpg
+        </button>
+      </div>
     </div>
   </dialog>
 
@@ -931,6 +965,32 @@
   const pathMatch = /^\/(?:portal|gallery)\/([^/?#]+)/i.exec(window.location.pathname || "");
   let API_BASE = (urlParams.get("api") || INJECTED_API_BASE || "").replace(/\/+$/, "");
 
+  const MAX_DIRECT_PHOTOS = 20;
+
+  function resolveApiUrl(rawUrl) {
+    const s = String(rawUrl || "").trim();
+    if (!s) return "";
+    if (/^https?:\/\//i.test(s)) return s;
+    return `${API_BASE}${s.startsWith("/") ? "" : "/"}${s}`;
+  }
+
+  function normalizePhotoItem(p) {
+    const pid = String(p.photo_id || "");
+    const fallbackPreview = state.token && pid
+      ? `/api/v1/public/media/${encodeURIComponent(state.token)}/preview/${encodeURIComponent(pid)}`
+      : "";
+    const fallbackOriginal = state.token && pid
+      ? `/api/v1/public/media/${encodeURIComponent(state.token)}/original/${encodeURIComponent(pid)}`
+      : "";
+    return {
+      photo_id: pid,
+      score: Number(p.score ?? 0),
+      filename: String(p.filename || `photo_${pid.slice(0, 8) || "img"}.jpg`),
+      preview_url: resolveApiUrl(p.preview_url || fallbackPreview),
+      original_url: resolveApiUrl(p.original_url || fallbackOriginal),
+    };
+  }
+
   const state = {
     lang: "th",
     events: [],
@@ -941,6 +1001,8 @@
     selectedIds: new Set(),
     lightboxIdx: 0,
     mediaStream: null,
+    isDownloading: false,
+    photoBatchOffset: 0,
   };
 
   const I18N = {
@@ -1083,10 +1145,11 @@
       const data = await resp.json();
 
       if (data.status === "ok_matched") {
-        state.token = data.token;
-        state.photos = data.photos || [];
+        state.token = data.token || "";
+        state.photos = (data.photos || []).map(normalizePhotoItem);
         state.selectedIds.clear();
         state.selectMode = false;
+        state.photoBatchOffset = 0;
         showStatus("success", `✅ ${data.message}`);
         renderGallery();
         $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1129,6 +1192,7 @@
         if (state.selectMode) {
           if (state.selectedIds.has(p.photo_id)) state.selectedIds.delete(p.photo_id);
           else state.selectedIds.add(p.photo_id);
+          state.photoBatchOffset = 0;
           updateSelectionUi();
           renderGallery();
         } else {
@@ -1140,12 +1204,64 @@
     updateSelectionUi();
   }
 
+  function getTargetPhotos() {
+    if (state.selectMode) {
+      return state.photos.filter((p) => state.selectedIds.has(p.photo_id));
+    }
+    return state.photos;
+  }
+
   function updateSelectionUi() {
+    const targets = getTargetPhotos();
+    const count = targets.length;
+    const isOverLimit = count > MAX_DIRECT_PHOTOS;
+
     $("btnToggleSelect").classList.toggle("active", state.selectMode);
     $("btnSelectAll").style.display = state.selectMode ? "inline-flex" : "none";
-    $("btnDownloadZip").style.display = state.selectMode ? "inline-flex" : "none";
-    $("selectedCount").textContent = String(state.selectedIds.size);
-    $("btnDownloadZip").disabled = state.selectedIds.size === 0;
+    $("btnSelectAll").textContent =
+      state.selectedIds.size === state.photos.length && state.photos.length > 0
+        ? (state.lang === "th" ? "ยกเลิกทั้งหมด" : "Clear All")
+        : (state.lang === "th" ? "เลือกทั้งหมด" : "Select All");
+
+    const btnPhotos = $("btnDownloadPhotos");
+    const btnZip = $("btnDownloadZip");
+    const batchCount = isOverLimit
+      ? Math.min(MAX_DIRECT_PHOTOS, Math.max(0, count - state.photoBatchOffset))
+      : count;
+
+    $("photosBtnCount").textContent = isOverLimit ? `${batchCount}/${count}` : String(count);
+    $("zipBtnCount").textContent = String(count);
+
+    if (isOverLimit) {
+      // > 20 photos: recommend ZIP as primary, while still allowing batch image save (<=20 per batch)
+      btnZip.className = "tool-btn download-zip";
+      btnPhotos.className = "tool-btn subtle-outline";
+      const startNum = state.photoBatchOffset + 1;
+      const endNum = Math.min(count, state.photoBatchOffset + MAX_DIRECT_PHOTOS);
+      $("downloadPhotosLabel").textContent = state.lang === "th"
+        ? `ไฟล์ภาพ (ชุด ${startNum}-${endNum})`
+        : `Photos (${startNum}-${endNum})`;
+      $("downloadHint").innerHTML = state.lang === "th"
+        ? `<span>💡 เลือกไว้ <strong>${count} รูป</strong> (มากกว่า 20 รูป) — แนะนำดาวน์โหลดเป็น <strong>ไฟล์ .zip</strong> หรือเลือกบันทึกเป็นไฟล์ภาพทีละ 20 รูปได้ทั้ง 2 แบบครับ</span>`
+        : `<span>💡 <strong>${count} photos</strong> selected (&gt;20) — <strong>ZIP</strong> recommended, or save directly to Photos in batches of 20.</span>`;
+    } else {
+      // <= 20 photos: recommend direct Save to Photos/Gallery as primary, while still allowing ZIP
+      btnPhotos.className = "tool-btn download-photos";
+      btnZip.className = "tool-btn subtle-outline";
+      $("downloadPhotosLabel").textContent = state.lang === "th"
+        ? "บันทึกลงแอปโฟโต้"
+        : "Save to Photos";
+      $("downloadHint").innerHTML = count > 0
+        ? (state.lang === "th"
+            ? `<span>📱 ≤ 20 รูป: กด <strong>"บันทึกลงแอปโฟโต้"</strong> เพื่อบันทึกลงแกลเลอรีมือถือโดยตรง หรือเลือกดาวน์โหลดเป็น <strong>.zip</strong> ก็ได้ครับ</span>`
+            : `<span>📱 ≤ 20 photos: tap <strong>"Save to Photos"</strong> for your phone gallery, or choose <strong>.zip</strong>.</span>`)
+        : (state.lang === "th"
+            ? `<span>แตะที่รูปเพื่อเลือกภาพที่ต้องการดาวน์โหลดครับ</span>`
+            : `<span>Tap photos to select which ones to download.</span>`);
+    }
+
+    btnPhotos.disabled = state.isDownloading || count === 0;
+    btnZip.disabled = state.isDownloading || count === 0;
   }
 
   function openLightbox(idx) {
@@ -1154,10 +1270,135 @@
     if (!p) return;
     $("lightboxTitle").textContent = `ภาพที่ ${idx + 1} / ${state.photos.length} (${(p.score * 100).toFixed(1)}%)`;
     $("lightboxImg").src = p.preview_url;
-    $("btnDownloadOriginal").href = p.original_url;
     $("btnPrevPhoto").disabled = idx <= 0;
     $("btnNextPhoto").disabled = idx >= state.photos.length - 1;
     if (!$("lightboxDialog").open) $("lightboxDialog").showModal();
+  }
+
+  async function fetchImageAsFile(photo, indexNum) {
+    const resp = await fetch(photo.original_url, { mode: "cors" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const contentType = (resp.headers.get("content-type") || "").toLowerCase();
+    if (contentType.includes("text/html")) {
+      throw new Error("Server returned HTML instead of image");
+    }
+    const blob = await resp.blob();
+    const mime = blob.type && blob.type.startsWith("image/") ? blob.type : "image/jpeg";
+    const ext = mime.includes("png") ? ".png" : (mime.includes("webp") ? ".webp" : ".jpg");
+    const safeName = `CE_DENT_CMU_${String(indexNum).padStart(2, "0")}_${photo.photo_id.slice(0, 8)}${ext}`;
+    return new File([blob], safeName, { type: mime });
+  }
+
+  function triggerBlobDownload(blobOrFile, filename) {
+    const url = URL.createObjectURL(blobOrFile);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  async function saveFilesToPhotosOrDisk(files, forceDirectDownload = false) {
+    if (!forceDirectDownload && navigator.share && navigator.canShare) {
+      try {
+        if (navigator.canShare({ files })) {
+          await navigator.share({
+            files,
+            title: `CE DENT CMU (${files.length} photos)`,
+          });
+          return "shared";
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          return "cancelled";
+        }
+      }
+    }
+    // Fallback for desktop / browsers without multi-file Web Share: download each real .jpg file sequentially
+    for (let i = 0; i < files.length; i++) {
+      triggerBlobDownload(files[i], files[i].name);
+      if (i < files.length - 1) {
+        await new Promise((r) => setTimeout(r, 280));
+      }
+    }
+    return "downloaded";
+  }
+
+  async function handleSavePhotosBatch() {
+    const targets = getTargetPhotos();
+    if (!targets.length || state.isDownloading) return;
+
+    const start = targets.length > MAX_DIRECT_PHOTOS ? state.photoBatchOffset : 0;
+    const batch = targets.slice(start, start + MAX_DIRECT_PHOTOS);
+    if (!batch.length) {
+      state.photoBatchOffset = 0;
+      updateSelectionUi();
+      return;
+    }
+
+    state.isDownloading = true;
+    updateSelectionUi();
+
+    try {
+      const files = [];
+      for (let i = 0; i < batch.length; i++) {
+        showStatus("loading", `กำลังเตรียมไฟล์ภาพ ${i + 1} / ${batch.length} สำหรับบันทึกลงแอปโฟโต้...`);
+        const file = await fetchImageAsFile(batch[i], start + i + 1);
+        files.push(file);
+      }
+
+      const mode = await saveFilesToPhotosOrDisk(files, false);
+      if (mode === "shared") {
+        const nextOffset = start + batch.length;
+        if (targets.length > MAX_DIRECT_PHOTOS && nextOffset < targets.length) {
+          state.photoBatchOffset = nextOffset;
+          showStatus(
+            "success",
+            `✅ เตรียมชุดที่ ${start + 1}–${nextOffset} เรียบร้อย! กดปุ่มเดิมอีกครั้งเพื่อบันทึกชุดถัดไป (${nextOffset + 1}–${Math.min(targets.length, nextOffset + MAX_DIRECT_PHOTOS)}) หรือเลือกดาวน์โหลด .zip ได้เลยครับ`
+          );
+        } else {
+          state.photoBatchOffset = 0;
+          showStatus("success", `✅ เลือก "บันทึกรูปภาพ ${files.length} รูป (Save ${files.length} Images)" เพื่อเก็บเข้าแอปโฟโต้/แกลเลอรีได้เลยครับ`);
+        }
+      } else if (mode === "downloaded") {
+        showStatus("success", `✅ ดาวน์โหลดไฟล์ภาพต้นฉบับ ${files.length} รูป (.jpg) เรียบร้อยแล้วครับ`);
+      } else {
+        hideStatus();
+      }
+    } catch (err) {
+      showStatus("error", `⚠️ ไม่สามารถดึงไฟล์ภาพได้ (${err.message || "network error"}) กรุณาลองใหม่อีกครั้งครับ`);
+    } finally {
+      state.isDownloading = false;
+      updateSelectionUi();
+    }
+  }
+
+  async function handleDownloadZip() {
+    const targets = getTargetPhotos();
+    if (!state.token || !targets.length || state.isDownloading) return;
+
+    state.isDownloading = true;
+    updateSelectionUi();
+    showStatus("loading", `กำลังรวมไฟล์ต้นฉบับ ${targets.length} รูป เป็นไฟล์ .zip ...`);
+
+    try {
+      const resp = await fetch(`${API_BASE}/api/v1/public/download-zip/${encodeURIComponent(state.token)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_ids: targets.map((p) => p.photo_id) }),
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const blob = await resp.blob();
+      triggerBlobDownload(blob, `${state.eventId || "event"}_${targets.length}_photos.zip`);
+      showStatus("success", `✅ ดาวน์โหลดไฟล์ .zip (${targets.length} รูป) เรียบร้อยแล้วครับ`);
+    } catch (err) {
+      showStatus("error", `⚠️ ไม่สามารถสร้างไฟล์ .zip ได้ (${err.message || "error"}) กรุณาลองใหม่อีกครั้งครับ`);
+    } finally {
+      state.isDownloading = false;
+      updateSelectionUi();
+    }
   }
 
   function stopCameraStream() {
@@ -1232,11 +1473,13 @@
 
   $("btnToggleSelect").addEventListener("click", () => {
     state.selectMode = !state.selectMode;
+    state.photoBatchOffset = 0;
     if (!state.selectMode) state.selectedIds.clear();
     renderGallery();
   });
 
   $("btnSelectAll").addEventListener("click", () => {
+    state.photoBatchOffset = 0;
     if (state.selectedIds.size === state.photos.length) {
       state.selectedIds.clear();
     } else {
@@ -1245,30 +1488,42 @@
     renderGallery();
   });
 
-  $("btnDownloadZip").addEventListener("click", async () => {
-    if (!state.token || state.selectedIds.size === 0) return;
-    const btn = $("btnDownloadZip");
+  $("btnDownloadPhotos").addEventListener("click", handleSavePhotosBatch);
+  $("btnDownloadZip").addEventListener("click", handleDownloadZip);
+
+  $("btnSaveSingleToPhotos").addEventListener("click", async () => {
+    const p = state.photos[state.lightboxIdx];
+    if (!p) return;
+    const btn = $("btnSaveSingleToPhotos");
     btn.disabled = true;
+    const origLabel = btn.textContent;
+    btn.textContent = "กำลังเตรียมภาพ...";
     try {
-      const resp = await fetch(`${API_BASE}/api/v1/public/download-zip/${encodeURIComponent(state.token)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ photo_ids: Array.from(state.selectedIds) }),
-      });
-      if (!resp.ok) throw new Error("ZIP download failed");
-      const blob = await resp.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${state.eventId || "event"}_${state.selectedIds.size}_photos.zip`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      const file = await fetchImageAsFile(p, state.lightboxIdx + 1);
+      await saveFilesToPhotosOrDisk([file], false);
     } catch {
-      showStatus("error", "⚠️ ไม่สามารถสร้างไฟล์ .zip ได้ กรุณาลองใหม่อีกครั้งครับ");
+      alert("ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองใหม่อีกครั้งครับ");
     } finally {
-      btn.disabled = state.selectedIds.size === 0;
+      btn.textContent = origLabel;
+      btn.disabled = false;
+    }
+  });
+
+  $("btnDownloadSingleFile").addEventListener("click", async () => {
+    const p = state.photos[state.lightboxIdx];
+    if (!p) return;
+    const btn = $("btnDownloadSingleFile");
+    btn.disabled = true;
+    const origLabel = btn.textContent;
+    btn.textContent = "กำลังโหลด...";
+    try {
+      const file = await fetchImageAsFile(p, state.lightboxIdx + 1);
+      await saveFilesToPhotosOrDisk([file], true);
+    } catch {
+      alert("ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองใหม่อีกครั้งครับ");
+    } finally {
+      btn.textContent = origLabel;
+      btn.disabled = false;
     }
   });
 
