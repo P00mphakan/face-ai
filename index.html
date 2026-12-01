@@ -439,8 +439,15 @@
     transform: translateY(-2px);
   }
   .photo-card.selected {
-    border-color: #facc15;
-    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+  }
+  .photo-card.selected::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.34);
+    pointer-events: none;
   }
   .photo-card img {
     width: 100%;
@@ -459,28 +466,45 @@
     font-weight: 600;
     padding: 3px 8px;
     border-radius: 999px;
+    z-index: 2;
   }
   .check-circle {
     position: absolute;
     top: 8px;
     right: 8px;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.90);
     background: rgba(15, 7, 30, 0.45);
     display: none;
     place-items: center;
-    color: #1b1035;
+    color: #ffffff;
     font-weight: 800;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
+    z-index: 3;
   }
   .select-mode .check-circle {
     display: grid;
   }
   .photo-card.selected .check-circle {
-    background: #facc15;
-    border-color: #facc15;
+    background: #10b981;
+    border-color: #10b981;
+  }
+  .center-check-mark {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    display: none;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.88);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .photo-card.selected .center-check-mark {
+    display: grid;
   }
 
   /* ===== Bottom Floating Navigation Bar (Strict 5-Column Symmetry) ===== */
@@ -733,6 +757,200 @@
     opacity: 0;
     pointer-events: none;
   }
+
+  /* ===== Bottom Sheet Download Drawer (Clean Light Mobile Sheet) ===== */
+  #downloadSheet {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 520px;
+    border: none;
+    border-radius: 28px 28px 0 0;
+    background: #ffffff;
+    color: #111827;
+    padding: 22px 20px max(24px, env(safe-area-inset-bottom));
+    box-shadow: 0 -16px 48px rgba(10, 4, 24, 0.38);
+  }
+  @media (min-width: 600px) {
+    #downloadSheet {
+      margin: auto;
+      border-radius: 26px;
+      padding: 24px 24px 22px;
+    }
+  }
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .sheet-head h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.25;
+  }
+  .sheet-sub {
+    font-size: 0.86rem;
+    color: #6b7280;
+    margin-top: 3px;
+  }
+  .sheet-close-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 1.1rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sheet-close-btn:hover {
+    background: #e5e7eb;
+  }
+  .sheet-progress-card {
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 16px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .sheet-progress-card.is-ready {
+    background: #fef9e7;
+    border-color: #fde68a;
+  }
+  .sheet-progress-card.is-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+  }
+  .sheet-status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 11px;
+  }
+  .sheet-progress-card.is-ready .sheet-status-row {
+    color: #78350f;
+  }
+  .sheet-progress-card.is-error .sheet-status-row {
+    color: #991b1b;
+  }
+  .sheet-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid #cbd5e1;
+    border-top-color: #4c1d95;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    flex-shrink: 0;
+  }
+  .sheet-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .sheet-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4c1d95 0%, #6d28d9 100%);
+    transition: width 0.25s ease;
+  }
+  .sheet-bar-fill.is-indeterminate {
+    width: 40%;
+    animation: slideIndet 1.3s ease-in-out infinite;
+  }
+  @keyframes slideIndet {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(300%); }
+  }
+  .sheet-info-box {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #6b7280;
+  }
+  .sheet-info-title {
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+  }
+  .sheet-primary-btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 15px 18px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+    box-shadow: 0 10px 22px rgba(76, 29, 149, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.14s ease;
+  }
+  .sheet-primary-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .sheet-primary-btn:disabled {
+    background: #9ca3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .sheet-alt-btn {
+    width: 100%;
+    margin-top: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #374151;
+    background: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .sheet-alt-btn:hover {
+    background: #f1f5f9;
+  }
+  .sheet-stop-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-family: inherit;
+    font-size: 0.90rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .sheet-stop-btn:hover {
+    color: #111827;
+  }
 </style>
 </head>
 <body>
@@ -966,25 +1184,39 @@
     </div>
   </dialog>
 
-  <!-- Modal 4: Mobile Ready-to-Share (Fresh User Gesture for iOS/Android Save to Photos) -->
-  <dialog id="shareReadyDialog" closedby="any" aria-labelledby="shareReadyTitle">
-    <div class="dlg-header">
-      <h1 id="shareReadyTitle" data-i18n="shareReadyTitle">เตรียมภาพเรียบร้อยแล้ว</h1>
-      <form method="dialog">
-        <button type="submit" class="dlg-close" aria-label="ปิดหน้าต่าง">✕</button>
-      </form>
+  <!-- Modal 4: Bottom Sheet Download Drawer (Preparing -> Ready -> Save / ZIP) -->
+  <dialog id="downloadSheet" closedby="any" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div>
+        <h1 id="sheetTitle">ดาวน์โหลดรูปที่เลือก</h1>
+        <div id="sheetSubtitle" class="sheet-sub">0 รูป</div>
+      </div>
+      <button type="button" id="btnSheetClose" class="sheet-close-btn" aria-label="ปิดหน้าต่าง">✕</button>
     </div>
-    <div class="dlg-body" style="text-align:center;">
-      <p id="shareReadyDesc" style="margin-bottom:18px; color:#f3e8ff;"></p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" id="btnConfirmShareNow" class="btn-secondary" autofocus>
-          🖼️ <span id="confirmShareLabel">แตะเพื่อบันทึกภาพ</span>
-        </button>
-        <button type="button" id="btnFallbackDirectFiles" class="tool-btn" style="justify-content:center; padding:11px;">
-          ⬇ <span data-i18n="btnFallbackFiles">ดาวน์โหลดเป็นไฟล์ .jpg แทน</span>
-        </button>
+
+    <div id="sheetProgressCard" class="sheet-progress-card">
+      <div class="sheet-status-row">
+        <span id="sheetSpinner" class="sheet-spinner" aria-hidden="true"></span>
+        <span id="sheetStatusText">กำลังเตรียมรูป 0/0</span>
+      </div>
+      <div class="sheet-bar-track">
+        <div id="sheetBarFill" class="sheet-bar-fill"></div>
       </div>
     </div>
+
+    <div class="sheet-info-box">
+      <div id="sheetInfoTitle" class="sheet-info-title" style="display:none;"></div>
+      <div id="sheetInfoSub">เปิดหน้านี้ค้างไว้จนเสร็จ ถ้าเน็ตสะดุดระบบจะโหลดต่อให้เอง</div>
+    </div>
+
+    <button type="button" id="btnSheetPrimary" class="sheet-primary-btn" disabled autofocus>
+      <span id="sheetPrimaryIcon" aria-hidden="true"></span>
+      <span id="sheetPrimaryText">กำลังเตรียมรูป...</span>
+    </button>
+
+    <button type="button" id="btnSheetAlt" class="sheet-alt-btn" style="display:none;"></button>
+
+    <button type="button" id="btnSheetStop" class="sheet-stop-btn">หยุดดาวน์โหลด</button>
   </dialog>
 
 <script>
@@ -1279,6 +1511,11 @@
         <img src="${p.preview_url}" alt="Event photo ${idx + 1}" loading="lazy" decoding="async" />
         <span class="score-tag">${(p.score * 100).toFixed(0)}%</span>
         <span class="check-circle"></span>
+        <span class="center-check-mark" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
       `;
       card.addEventListener("click", () => {
         if (state.selectMode) {
@@ -1385,18 +1622,50 @@
     if (!$("lightboxDialog").open) $("lightboxDialog").showModal();
   }
 
-  async function fetchImageAsFile(photo, indexNum) {
-    const resp = await fetch(photo.original_url, { mode: "cors" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const contentType = (resp.headers.get("content-type") || "").toLowerCase();
-    if (contentType.includes("text/html")) {
-      throw new Error("Server returned HTML instead of image");
+  const sheetState = {
+    mode: "photos", // "photos" | "zip"
+    phase: "idle",  // "preparing" | "ready" | "next_batch" | "error"
+    targets: [],
+    batchStart: 0,
+    batchEnd: 0,
+    preparedFiles: [],
+    preparedZipBlob: null,
+    preparedZipName: "",
+    abortCtrl: null,
+  };
+
+  const ICON_DOWNLOAD_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const ICON_SPINNER_WHITE = `<span class="spinner" style="margin-top:0;"></span>`;
+
+  function formatMb(bytes) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  async function fetchImageAsFileWithRetry(photo, indexNum, signal, maxRetries = 3) {
+    let lastErr = null;
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      if (signal && signal.aborted) throw new DOMException("Aborted", "AbortError");
+      try {
+        const resp = await fetch(photo.original_url, { mode: "cors", signal });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const contentType = (resp.headers.get("content-type") || "").toLowerCase();
+        if (contentType.includes("text/html")) {
+          throw new Error("Server returned HTML instead of image");
+        }
+        const blob = await resp.blob();
+        const mime = blob.type && blob.type.startsWith("image/") ? blob.type : "image/jpeg";
+        const ext = mime.includes("png") ? ".png" : (mime.includes("webp") ? ".webp" : ".jpg");
+        const safeName = `CE_DENT_CMU_${String(indexNum).padStart(2, "0")}_${photo.photo_id.slice(0, 8)}${ext}`;
+        return new File([blob], safeName, { type: mime });
+      } catch (err) {
+        if (err && err.name === "AbortError") throw err;
+        lastErr = err;
+        if (attempt < maxRetries) {
+          await new Promise((r) => setTimeout(r, 700 * attempt));
+        }
+      }
     }
-    const blob = await resp.blob();
-    const mime = blob.type && blob.type.startsWith("image/") ? blob.type : "image/jpeg";
-    const ext = mime.includes("png") ? ".png" : (mime.includes("webp") ? ".webp" : ".jpg");
-    const safeName = `CE_DENT_CMU_${String(indexNum).padStart(2, "0")}_${photo.photo_id.slice(0, 8)}${ext}`;
-    return new File([blob], safeName, { type: mime });
+    throw lastErr || new Error("Network error");
   }
 
   function triggerBlobDownload(blobOrFile, filename) {
@@ -1414,192 +1683,404 @@
     for (let i = 0; i < files.length; i++) {
       triggerBlobDownload(files[i], files[i].name);
       if (i < files.length - 1) {
-        await new Promise((r) => setTimeout(r, 280));
+        await new Promise((r) => setTimeout(r, 260));
       }
     }
   }
 
-  function openShareReadyModal(files, onDone) {
-    state.pendingShareFiles = files;
-    state.pendingShareOnDone = onDone;
-    $("shareReadyDesc").textContent = state.lang === "th"
-      ? `เตรียมไฟล์ภาพต้นฉบับครบ ${files.length} รูปแล้ว กดปุ่มด้านล่างแล้วเลือก "บันทึกรูปภาพ ${files.length} รูป" เพื่อเก็บลงเครื่องครับ`
-      : `${files.length} full-resolution photos are ready. Tap below and choose "Save ${files.length} Images" to save to Photos.`;
-    $("confirmShareLabel").textContent = state.lang === "th"
-      ? `บันทึก ${files.length} รูปตอนนี้`
-      : `Save ${files.length} Photos Now`;
-    $("shareReadyDialog").showModal();
+  function cancelActiveDownload() {
+    if (sheetState.abortCtrl) {
+      try { sheetState.abortCtrl.abort(); } catch {}
+      sheetState.abortCtrl = null;
+    }
+    state.isDownloading = false;
+    updateSelectionUi();
   }
 
-  async function saveFilesToPhotosOrDisk(files, forceDirectDownload = false, onShareDone = null) {
-    if (!forceDirectDownload && navigator.share && navigator.canShare) {
-      let canShareFiles = false;
-      try {
-        canShareFiles = navigator.canShare({ files });
-      } catch {
-        canShareFiles = false;
-      }
-      if (canShareFiles) {
-        try {
-          await navigator.share({
-            files,
-            title: `CE DENT CMU (${files.length} photos)`,
-          });
-          return "shared";
-        } catch (err) {
-          if (err && err.name === "AbortError") {
-            return "cancelled";
-          }
-          // iOS Safari transient activation expired after slow fetch -> prompt 1-tap fresh gesture modal!
-          if (err && err.name === "NotAllowedError") {
-            openShareReadyModal(files, onShareDone);
-            return "deferred_modal";
-          }
-        }
-      }
-    }
-    await downloadFilesSequentially(files);
-    return "downloaded";
+  function closeDownloadSheet() {
+    cancelActiveDownload();
+    sheetState.preparedFiles = [];
+    sheetState.preparedZipBlob = null;
+    if ($("downloadSheet").open) $("downloadSheet").close();
   }
 
-  $("btnConfirmShareNow").addEventListener("click", async () => {
-    const files = state.pendingShareFiles;
-    const onDone = state.pendingShareOnDone;
-    $("shareReadyDialog").close();
-    state.pendingShareFiles = null;
-    state.pendingShareOnDone = null;
-    if (!files || !files.length) return;
-    try {
-      await navigator.share({ files, title: `CE DENT CMU (${files.length} photos)` });
-      if (onDone) onDone("shared");
-    } catch (err) {
-      if (!err || err.name !== "AbortError") {
-        await downloadFilesSequentially(files);
-        if (onDone) onDone("downloaded");
-      }
+  function renderDownloadSheetUi({ title, subtitle, cardKind, statusText, percent, indeterminate, infoTitle, infoSub, primaryDisabled, primaryIcon, primaryText, altText, stopText }) {
+    $("sheetTitle").textContent = title;
+    $("sheetSubtitle").textContent = subtitle;
+
+    const card = $("sheetProgressCard");
+    card.className = "sheet-progress-card" + (cardKind ? ` ${cardKind}` : "");
+    $("sheetSpinner").style.display = cardKind === "is-ready" || cardKind === "is-error" ? "none" : "inline-block";
+    $("sheetStatusText").textContent = statusText;
+
+    const bar = $("sheetBarFill");
+    bar.classList.toggle("is-indeterminate", Boolean(indeterminate));
+    bar.style.width = indeterminate ? "40%" : `${Math.max(4, Math.min(100, percent))}%`;
+
+    const infoTitleEl = $("sheetInfoTitle");
+    if (infoTitle) {
+      infoTitleEl.textContent = infoTitle;
+      infoTitleEl.style.display = "block";
+    } else {
+      infoTitleEl.style.display = "none";
     }
-  });
+    $("sheetInfoSub").textContent = infoSub;
 
-  $("btnFallbackDirectFiles").addEventListener("click", async () => {
-    const files = state.pendingShareFiles;
-    const onDone = state.pendingShareOnDone;
-    $("shareReadyDialog").close();
-    state.pendingShareFiles = null;
-    state.pendingShareOnDone = null;
-    if (!files || !files.length) return;
-    await downloadFilesSequentially(files);
-    if (onDone) onDone("downloaded");
-  });
+    const pBtn = $("btnSheetPrimary");
+    pBtn.disabled = Boolean(primaryDisabled);
+    $("sheetPrimaryIcon").innerHTML = primaryIcon || "";
+    $("sheetPrimaryText").textContent = primaryText;
 
-  async function handleSavePhotosBatch() {
-    const targets = getTargetPhotos();
-    if (!targets.length || state.isDownloading) return;
-
-    const start = targets.length > MAX_DIRECT_PHOTOS ? state.photoBatchOffset : 0;
-    const batch = targets.slice(start, start + MAX_DIRECT_PHOTOS);
-    if (!batch.length) {
-      state.photoBatchOffset = 0;
-      updateSelectionUi();
-      return;
+    const altBtn = $("btnSheetAlt");
+    if (altText) {
+      altBtn.textContent = altText;
+      altBtn.style.display = "inline-flex";
+    } else {
+      altBtn.style.display = "none";
     }
+
+    $("btnSheetStop").textContent = stopText || (state.lang === "th" ? "หยุดดาวน์โหลด" : "Stop Download");
+  }
+
+  async function startPhotosSheetFlow(targets, batchStart = 0) {
+    if (!targets.length) return;
+    cancelActiveDownload();
+
+    const batch = targets.slice(batchStart, batchStart + MAX_DIRECT_PHOTOS);
+    if (!batch.length) return;
+
+    const totalAll = targets.length;
+    const count = batch.length;
+    const isMultiBatch = totalAll > MAX_DIRECT_PHOTOS;
+    const batchEnd = batchStart + count;
+
+    sheetState.mode = "photos";
+    sheetState.phase = "preparing";
+    sheetState.targets = targets;
+    sheetState.batchStart = batchStart;
+    sheetState.batchEnd = batchEnd;
+    sheetState.preparedFiles = [];
+    sheetState.preparedZipBlob = null;
+    sheetState.abortCtrl = new AbortController();
+    const signal = sheetState.abortCtrl.signal;
 
     state.isDownloading = true;
     updateSelectionUi();
 
-    const onFinish = (mode) => {
-      const nextOffset = start + batch.length;
-      if (mode === "shared") {
-        if (targets.length > MAX_DIRECT_PHOTOS && nextOffset < targets.length) {
-          state.photoBatchOffset = nextOffset;
-          showStatus(
-            "success",
-            state.lang === "th"
-              ? `✅ บันทึกชุดที่ ${start + 1}–${nextOffset} เรียบร้อย! กดปุ่ม "บันทึก" อีกครั้งเพื่อต่อชุดถัดไป (${nextOffset + 1}–${Math.min(targets.length, nextOffset + MAX_DIRECT_PHOTOS)}) หรือเลือก .zip ได้ครับ`
-              : `✅ Saved ${start + 1}–${nextOffset}! Tap "Save" again for the next batch or choose .zip.`
-          );
-        } else {
-          state.photoBatchOffset = 0;
-          showStatus(
-            "success",
-            state.lang === "th"
-              ? `✅ บันทึกภาพ ${batch.length} รูปเรียบร้อยครับ`
-              : `✅ Saved ${batch.length} photos!`
-          );
-        }
-      } else if (mode === "downloaded") {
-        if (targets.length > MAX_DIRECT_PHOTOS && nextOffset < targets.length) {
-          state.photoBatchOffset = nextOffset;
-        } else {
-          state.photoBatchOffset = 0;
-        }
-        showStatus(
-          "success",
-          state.lang === "th"
-            ? `✅ บันทึกไฟล์ภาพต้นฉบับ ${batch.length} รูป (.jpg) เรียบร้อยแล้วครับ`
-            : `✅ Downloaded ${batch.length} original .jpg photos!`
-        );
-      } else {
-        hideStatus();
-      }
-      updateSelectionUi();
-    };
+    const th = state.lang === "th";
+    const subtitleText = isMultiBatch
+      ? (th ? `ชุดที่ ${batchStart + 1}–${batchEnd} จากทั้งหมด ${totalAll} รูป` : `Batch ${batchStart + 1}–${batchEnd} of ${totalAll} photos`)
+      : (th ? `${count} รูป` : `${count} ${count === 1 ? "photo" : "photos"}`);
+
+    renderDownloadSheetUi({
+      title: th ? "ดาวน์โหลดรูปที่เลือก" : "Download Selected Photos",
+      subtitle: subtitleText,
+      cardKind: "",
+      statusText: th ? `กำลังเตรียมรูป 0/${count}` : `Preparing photos 0/${count}`,
+      percent: 6,
+      indeterminate: false,
+      infoTitle: "",
+      infoSub: th
+        ? "เปิดหน้านี้ค้างไว้จนเสร็จ ถ้าเน็ตสะดุดระบบจะโหลดต่อให้เอง"
+        : "Keep this screen open. If the network drops, downloads resume automatically.",
+      primaryDisabled: true,
+      primaryIcon: ICON_SPINNER_WHITE,
+      primaryText: th ? "กำลังเตรียมรูป..." : "Preparing photos...",
+      altText: "",
+      stopText: th ? "หยุดดาวน์โหลด" : "Stop Download",
+    });
+
+    if (!$("downloadSheet").open) $("downloadSheet").showModal();
 
     try {
-      const files = [];
-      for (let i = 0; i < batch.length; i++) {
-        showStatus("loading", state.lang === "th"
-          ? `กำลังเตรียมไฟล์ภาพ ${i + 1} / ${batch.length} เพื่อบันทึก...`
-          : `Preparing photo ${i + 1} / ${batch.length} to save...`);
-        const file = await fetchImageAsFile(batch[i], start + i + 1);
-        files.push(file);
-      }
+      // Parallel worker pool (concurrency 3) with auto-retry per photo
+      const results = new Array(count);
+      let completed = 0;
+      let cursor = 0;
+      const concurrency = Math.min(3, count);
 
-      const mode = await saveFilesToPhotosOrDisk(files, false, onFinish);
-      if (mode !== "deferred_modal") {
-        onFinish(mode);
-      } else {
-        hideStatus();
-      }
+      const worker = async () => {
+        while (cursor < count) {
+          if (signal.aborted) throw new DOMException("Aborted", "AbortError");
+          const idx = cursor++;
+          const file = await fetchImageAsFileWithRetry(batch[idx], batchStart + idx + 1, signal, 3);
+          results[idx] = file;
+          completed++;
+          const pct = Math.round((completed / count) * 100);
+          $("sheetStatusText").textContent = th
+            ? `กำลังเตรียมรูป ${completed}/${count}`
+            : `Preparing photos ${completed}/${count}`;
+          $("sheetBarFill").style.width = `${Math.max(8, pct)}%`;
+        }
+      };
+
+      await Promise.all(Array.from({ length: concurrency }, worker));
+      if (signal.aborted) return;
+
+      sheetState.preparedFiles = results;
+      sheetState.phase = "ready";
+      const totalBytes = results.reduce((sum, f) => sum + f.size, 0);
+
+      renderDownloadSheetUi({
+        title: th ? "ดาวน์โหลดรูปที่เลือก" : "Download Selected Photos",
+        subtitle: `${subtitleText} (${formatMb(totalBytes)})`,
+        cardKind: "is-ready",
+        statusText: th
+          ? "รูปพร้อมแล้ว แตะปุ่มด้านล่างเพื่อบันทึกลงเครื่อง"
+          : "Photos are ready. Tap below to save to your device.",
+        percent: 100,
+        indeterminate: false,
+        infoTitle: th
+          ? 'เมื่อหน้าต่างเด้งขึ้นมา เลือก "บันทึกรูปภาพ" (Save Images)'
+          : 'When the menu pops up, choose "Save Images"',
+        infoSub: th
+          ? "เปิดหน้านี้ค้างไว้จนเสร็จ ถ้าเน็ตสะดุดระบบจะโหลดต่อให้เอง"
+          : "Full-resolution photos will save directly into your phone gallery.",
+        primaryDisabled: false,
+        primaryIcon: ICON_DOWNLOAD_SVG,
+        primaryText: th ? `บันทึก ${count} รูปลงเครื่อง` : `Save ${count} Photos`,
+        altText: totalAll > 1
+          ? (th ? `📦 หรือดาวน์โหลดทั้งหมดเป็นไฟล์ .zip (${totalAll} รูป)` : `📦 Or download all as .zip (${totalAll} photos)`)
+          : "",
+        stopText: th ? "หยุดดาวน์โหลด" : "Close",
+      });
     } catch (err) {
-      showStatus("error", state.lang === "th"
-        ? `⚠️ ไม่สามารถดึงไฟล์ภาพได้ (${err.message || "network error"}) กรุณาลองใหม่อีกครั้งครับ`
-        : `⚠️ Could not fetch photos (${err.message || "network error"}). Please try again.`);
+      if (err && err.name === "AbortError") return;
+      sheetState.phase = "error";
+      renderDownloadSheetUi({
+        title: th ? "ดาวน์โหลดรูปที่เลือก" : "Download Selected Photos",
+        subtitle: subtitleText,
+        cardKind: "is-error",
+        statusText: th
+          ? `ไม่สามารถเตรียมรูปได้ (${err.message || "network error"})`
+          : `Failed to prepare photos (${err.message || "network error"})`,
+        percent: 100,
+        indeterminate: false,
+        infoTitle: "",
+        infoSub: th ? "กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองกดเริ่มใหม่อีกครั้งครับ" : "Please check your connection and try again.",
+        primaryDisabled: false,
+        primaryIcon: ICON_DOWNLOAD_SVG,
+        primaryText: th ? "ลองใหม่อีกครั้ง" : "Retry",
+        altText: th ? `📦 ลองดาวน์โหลดเป็นไฟล์ .zip แทน (${totalAll} รูป)` : `📦 Try .zip instead (${totalAll} photos)`,
+        stopText: th ? "ปิด" : "Close",
+      });
     } finally {
       state.isDownloading = false;
       updateSelectionUi();
     }
   }
 
-  async function handleDownloadZip() {
-    const targets = getTargetPhotos();
-    if (!state.token || !targets.length || state.isDownloading) return;
+  async function startZipSheetFlow(targets) {
+    if (!state.token || !targets.length) return;
+    cancelActiveDownload();
+
+    const count = targets.length;
+    sheetState.mode = "zip";
+    sheetState.phase = "preparing";
+    sheetState.targets = targets;
+    sheetState.preparedFiles = [];
+    sheetState.preparedZipBlob = null;
+    sheetState.preparedZipName = `${state.eventId || "event"}_${count}_photos.zip`;
+    sheetState.abortCtrl = new AbortController();
+    const signal = sheetState.abortCtrl.signal;
 
     state.isDownloading = true;
     updateSelectionUi();
-    showStatus("loading", state.lang === "th"
-      ? `กำลังดึงไฟล์ต้นฉบับ ${targets.length} รูป และรวมเป็นไฟล์ .zip (อาจใช้เวลา 20–60 วินาทีตามจำนวนภาพครับ)...`
-      : `Bundling ${targets.length} original photos into .zip (may take 20–60s)...`);
+
+    const th = state.lang === "th";
+    renderDownloadSheetUi({
+      title: th ? "ดาวน์โหลดไฟล์ .zip" : "Download .zip Archive",
+      subtitle: th ? `${count} รูป` : `${count} photos`,
+      cardKind: "",
+      statusText: th ? `กำลังเตรียมไฟล์ .zip (${count} รูป)...` : `Building .zip (${count} photos)...`,
+      percent: 40,
+      indeterminate: true,
+      infoTitle: "",
+      infoSub: th
+        ? "เปิดหน้านี้ค้างไว้จนเสร็จ กำลังรวมภาพต้นฉบับทั้งหมดลงไฟล์เดียว (อาจใช้เวลา 20–60 วินาที)"
+        : "Keep this screen open while bundling full-resolution originals into a single .zip (20–60s).",
+      primaryDisabled: true,
+      primaryIcon: ICON_SPINNER_WHITE,
+      primaryText: th ? "กำลังสร้างไฟล์ .zip..." : "Building .zip...",
+      altText: "",
+      stopText: th ? "หยุดดาวน์โหลด" : "Stop Download",
+    });
+
+    if (!$("downloadSheet").open) $("downloadSheet").showModal();
 
     try {
       const resp = await fetch(`${API_BASE}/api/v1/public/download-zip/${encodeURIComponent(state.token)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ photo_ids: targets.map((p) => p.photo_id) }),
+        signal,
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const blob = await resp.blob();
-      triggerBlobDownload(blob, `${state.eventId || "event"}_${targets.length}_photos.zip`);
-      showStatus("success", state.lang === "th"
-        ? `✅ ดาวน์โหลดไฟล์ .zip (${targets.length} รูป) เรียบร้อยแล้วครับ`
-        : `✅ Downloaded .zip (${targets.length} photos)!`);
+      if (signal.aborted) return;
+
+      sheetState.preparedZipBlob = blob;
+      sheetState.phase = "ready";
+
+      renderDownloadSheetUi({
+        title: th ? "ดาวน์โหลดไฟล์ .zip" : "Download .zip Archive",
+        subtitle: `${count} ${th ? "รูป" : "photos"} (${formatMb(blob.size)})`,
+        cardKind: "is-ready",
+        statusText: th
+          ? "ไฟล์ .zip พร้อมแล้ว แตะปุ่มด้านล่างเพื่อบันทึกลงเครื่อง"
+          : ".zip file is ready. Tap below to download.",
+        percent: 100,
+        indeterminate: false,
+        infoTitle: th
+          ? "รวมภาพต้นฉบับครบทุกภาพเรียบร้อยแล้ว"
+          : "All full-resolution originals are bundled",
+        infoSub: th
+          ? "แตะปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ .zip ลงเครื่อง"
+          : "Tap below to save the .zip file to your device.",
+        primaryDisabled: false,
+        primaryIcon: ICON_DOWNLOAD_SVG,
+        primaryText: th ? `บันทึกไฟล์ .zip (${formatMb(blob.size)})` : `Save .zip (${formatMb(blob.size)})`,
+        altText: th
+          ? `🖼️ หรือบันทึกเป็นไฟล์ภาพลงเครื่อง (${Math.min(count, MAX_DIRECT_PHOTOS)} รูป)`
+          : `🖼️ Or save as image files (${Math.min(count, MAX_DIRECT_PHOTOS)} photos)`,
+        stopText: th ? "ปิด" : "Close",
+      });
     } catch (err) {
-      showStatus("error", state.lang === "th"
-        ? `⚠️ ไม่สามารถสร้างไฟล์ .zip ได้ (${err.message || "error"}) กรุณาลองใหม่อีกครั้งครับ`
-        : `⚠️ Could not build .zip (${err.message || "error"}). Please try again.`);
+      if (err && err.name === "AbortError") return;
+      sheetState.phase = "error";
+      renderDownloadSheetUi({
+        title: th ? "ดาวน์โหลดไฟล์ .zip" : "Download .zip Archive",
+        subtitle: th ? `${count} รูป` : `${count} photos`,
+        cardKind: "is-error",
+        statusText: th
+          ? `ไม่สามารถสร้างไฟล์ .zip ได้ (${err.message || "error"})`
+          : `Could not build .zip (${err.message || "error"})`,
+        percent: 100,
+        indeterminate: false,
+        infoTitle: "",
+        infoSub: th ? "ลองกดใหม่อีกครั้ง หรือสลับไปบันทึกเป็นไฟล์ภาพทีละชุดได้ครับ" : "Retry or switch to saving individual image files.",
+        primaryDisabled: false,
+        primaryIcon: ICON_DOWNLOAD_SVG,
+        primaryText: th ? "ลองใหม่อีกครั้ง" : "Retry",
+        altText: th ? `🖼️ บันทึกเป็นไฟล์ภาพแทน (ชุดละ 20 รูป)` : `🖼️ Save as image files instead`,
+        stopText: th ? "ปิด" : "Close",
+      });
     } finally {
       state.isDownloading = false;
       updateSelectionUi();
     }
+  }
+
+  $("btnSheetClose").addEventListener("click", closeDownloadSheet);
+  $("btnSheetStop").addEventListener("click", closeDownloadSheet);
+  $("downloadSheet").addEventListener("close", cancelActiveDownload);
+
+  $("btnSheetPrimary").addEventListener("click", async () => {
+    const th = state.lang === "th";
+    if (sheetState.phase === "error") {
+      if (sheetState.mode === "zip") startZipSheetFlow(sheetState.targets);
+      else startPhotosSheetFlow(sheetState.targets, sheetState.batchStart);
+      return;
+    }
+    if (sheetState.phase === "next_batch") {
+      startPhotosSheetFlow(sheetState.targets, sheetState.batchEnd);
+      return;
+    }
+    if (sheetState.phase !== "ready") return;
+
+    if (sheetState.mode === "zip" && sheetState.preparedZipBlob) {
+      triggerBlobDownload(sheetState.preparedZipBlob, sheetState.preparedZipName);
+      showStatus("success", th
+        ? `✅ ดาวน์โหลดไฟล์ .zip (${sheetState.targets.length} รูป) เรียบร้อยแล้วครับ`
+        : `✅ Downloaded .zip (${sheetState.targets.length} photos)!`);
+      closeDownloadSheet();
+      return;
+    }
+
+    if (sheetState.mode === "photos" && sheetState.preparedFiles.length) {
+      const files = sheetState.preparedFiles;
+      let sharedOrSaved = false;
+
+      // 0ms fresh user gesture -> guaranteed to open native iOS "Save X Images" / Android Share Sheet!
+      if (navigator.share && navigator.canShare) {
+        let okShare = false;
+        try { okShare = navigator.canShare({ files }); } catch { okShare = false; }
+        if (okShare) {
+          try {
+            await navigator.share({
+              files,
+              title: `CE DENT CMU (${files.length} photos)`,
+            });
+            sharedOrSaved = true;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              return; // User dismissed Share Sheet; keep Ready sheet open so they can tap again!
+            }
+          }
+        }
+      }
+
+      if (!sharedOrSaved) {
+        await downloadFilesSequentially(files);
+        sharedOrSaved = true;
+      }
+
+      const totalAll = sheetState.targets.length;
+      if (sheetState.batchEnd < totalAll) {
+        const nextStart = sheetState.batchEnd + 1;
+        const nextEnd = Math.min(totalAll, sheetState.batchEnd + MAX_DIRECT_PHOTOS);
+        state.photoBatchOffset = sheetState.batchEnd;
+        sheetState.phase = "next_batch";
+        updateSelectionUi();
+        renderDownloadSheetUi({
+          title: th ? "ดาวน์โหลดรูปที่เลือก" : "Download Selected Photos",
+          subtitle: th
+            ? `บันทึกแล้ว ${sheetState.batchEnd} / ${totalAll} รูป`
+            : `Saved ${sheetState.batchEnd} / ${totalAll} photos`,
+          cardKind: "is-ready",
+          statusText: th
+            ? `บันทึกชุดที่ ${sheetState.batchStart + 1}–${sheetState.batchEnd} เรียบร้อยแล้ว!`
+            : `Batch ${sheetState.batchStart + 1}–${sheetState.batchEnd} saved!`,
+          percent: Math.round((sheetState.batchEnd / totalAll) * 100),
+          indeterminate: false,
+          infoTitle: th ? `พร้อมโหลดชุดถัดไป (${nextStart}–${nextEnd})` : `Ready for next batch (${nextStart}–${nextEnd})`,
+          infoSub: th ? "แตะปุ่มด้านล่างเพื่อเตรียมภาพชุดถัดไป หรือสลับเป็นไฟล์ .zip ได้เลย" : "Tap below to prepare the next batch or switch to .zip.",
+          primaryDisabled: false,
+          primaryIcon: ICON_DOWNLOAD_SVG,
+          primaryText: th ? `เตรียมชุดถัดไป (${nextStart}–${nextEnd})` : `Prepare Next Batch (${nextStart}–${nextEnd})`,
+          altText: th ? `📦 ดาวน์โหลดที่เหลือทั้งหมดเป็น .zip` : `📦 Download remaining as .zip`,
+          stopText: th ? "เสร็จสิ้น / ปิด" : "Done / Close",
+        });
+      } else {
+        state.photoBatchOffset = 0;
+        updateSelectionUi();
+        showStatus("success", th
+          ? `✅ บันทึกภาพ ${files.length} รูปเรียบร้อยแล้วครับ`
+          : `✅ Saved ${files.length} photos!`);
+        closeDownloadSheet();
+      }
+    }
+  });
+
+  $("btnSheetAlt").addEventListener("click", () => {
+    if (sheetState.mode === "photos") {
+      startZipSheetFlow(sheetState.targets);
+    } else {
+      startPhotosSheetFlow(sheetState.targets, 0);
+    }
+  });
+
+  function handleSavePhotosBatch() {
+    const targets = getTargetPhotos();
+    if (!targets.length) return;
+    const start = targets.length > MAX_DIRECT_PHOTOS ? state.photoBatchOffset : 0;
+    startPhotosSheetFlow(targets, start);
+  }
+
+  function handleDownloadZip() {
+    const targets = getTargetPhotos();
+    if (!targets.length) return;
+    startZipSheetFlow(targets);
   }
 
   function stopCameraStream() {
@@ -1694,22 +2175,11 @@
   $("btnDownloadPhotos").addEventListener("click", handleSavePhotosBatch);
   $("btnDownloadZip").addEventListener("click", handleDownloadZip);
 
-  $("btnSaveSingleToPhotos").addEventListener("click", async () => {
+  $("btnSaveSingleToPhotos").addEventListener("click", () => {
     const p = state.photos[state.lightboxIdx];
     if (!p) return;
-    const btn = $("btnSaveSingleToPhotos");
-    btn.disabled = true;
-    const origHtml = btn.innerHTML;
-    btn.textContent = state.lang === "th" ? "กำลังเตรียม..." : "Preparing...";
-    try {
-      const file = await fetchImageAsFile(p, state.lightboxIdx + 1);
-      await saveFilesToPhotosOrDisk([file], false);
-    } catch {
-      alert(state.lang === "th" ? "ไม่สามารถบันทึกภาพได้ กรุณาลองใหม่อีกครั้งครับ" : "Could not save photo. Please try again.");
-    } finally {
-      btn.innerHTML = origHtml;
-      btn.disabled = false;
-    }
+    if ($("lightboxDialog").open) $("lightboxDialog").close();
+    startPhotosSheetFlow([p], 0);
   });
 
   $("btnDownloadSingleFile").addEventListener("click", async () => {
@@ -1720,8 +2190,8 @@
     const origHtml = btn.innerHTML;
     btn.textContent = state.lang === "th" ? "กำลังโหลด..." : "Downloading...";
     try {
-      const file = await fetchImageAsFile(p, state.lightboxIdx + 1);
-      await saveFilesToPhotosOrDisk([file], true);
+      const file = await fetchImageAsFileWithRetry(p, state.lightboxIdx + 1, null, 3);
+      triggerBlobDownload(file, file.name);
     } catch {
       alert(state.lang === "th" ? "ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองใหม่อีกครั้งครับ" : "Could not download photo. Please try again.");
     } finally {
