@@ -33,6 +33,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
   }
 
   body {
@@ -43,8 +44,9 @@
       radial-gradient(900px 620px at 12% 8%, rgba(124, 58, 237, 0.36), transparent 65%),
       radial-gradient(760px 540px at 88% 18%, rgba(234, 179, 8, 0.16), transparent 60%),
       linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #190d2e 100%);
-    padding: 20px 16px 116px;
+    padding: max(14px, env(safe-area-inset-top, 0px)) 14px calc(104px + env(safe-area-inset-bottom, 0px));
     -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
   }
 
   .container {
@@ -286,11 +288,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-  }
-  @media (max-width: 440px) {
-    .action-row {
-      grid-template-columns: 1fr;
-    }
   }
   .btn-primary,
   .btn-secondary {
@@ -1188,6 +1185,186 @@
   .sheet-stop-btn:hover {
     color: #111827;
   }
+
+  /* ===== Mobile-First Compact Fit (End of stylesheet so overrides always win!) ===== */
+  @media (max-width: 600px) {
+    body {
+      padding: max(10px, env(safe-area-inset-top, 0px)) 12px calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+    .topbar {
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .brand-pill {
+      padding: 5px 10px 5px 6px;
+      gap: 7px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      font-size: 0.70rem;
+    }
+    .brand-title {
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      display: none;
+    }
+    .topbar-right {
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .album-pill {
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      letter-spacing: 0.15px;
+    }
+    .lang-pill {
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      min-block-size: 32px;
+    }
+
+    .stats-strip {
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: nowrap;
+    }
+    .stat-pill {
+      padding: 5px 10px;
+      font-size: 0.71rem;
+      gap: 5px;
+    }
+
+    .hero-section {
+      padding: 2px 0 6px;
+    }
+    .hero-card {
+      border-radius: 22px;
+      padding: 16px 14px 14px;
+    }
+    .event-chip {
+      padding: 4px 11px;
+      font-size: 0.70rem;
+      margin-bottom: 10px;
+    }
+    .scan-emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 17px;
+      margin-bottom: 10px;
+    }
+    .scan-emblem svg {
+      width: 32px;
+      height: 32px;
+    }
+    .hero-title {
+      font-size: 1.06rem;
+      margin-bottom: 4px;
+      text-wrap: balance;
+    }
+    .hero-desc {
+      font-size: 0.76rem;
+      margin-bottom: 12px;
+      line-height: 1.42;
+      text-wrap: pretty;
+    }
+    .action-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-primary,
+    .btn-secondary {
+      min-block-size: 46px;
+      padding: 10px 8px;
+      font-size: 0.80rem;
+      gap: 6px;
+      border-radius: 13px;
+      white-space: nowrap;
+    }
+    .btn-primary svg,
+    .btn-secondary svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .or-divider {
+      margin: 10px 0 8px;
+      font-size: 0.69rem;
+    }
+    .btn-view-all {
+      min-block-size: 48px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      gap: 2px;
+    }
+    .btn-view-all-main {
+      font-size: 0.82rem;
+      gap: 6px;
+    }
+    .btn-view-all-sub {
+      font-size: 0.68rem;
+      line-height: 1.3;
+    }
+    .help-pill {
+      display: none;
+    }
+    .status-banner {
+      margin-top: 10px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+    }
+
+    .gallery-bar {
+      padding: 12px 12px;
+      gap: 8px;
+      border-radius: 16px;
+    }
+    .gallery-heading {
+      font-size: 0.86rem;
+      gap: 6px;
+    }
+    .tool-btn {
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      border-radius: 10px;
+    }
+
+    .bottom-dock {
+      height: 60px;
+      bottom: max(10px, env(safe-area-inset-bottom, 0px));
+      width: min(calc(100vw - 20px), 400px);
+      padding: 0 8px;
+      grid-template-columns: 1fr 1fr 62px 1fr 1fr;
+    }
+    .dock-btn {
+      height: 46px;
+      font-size: 0.66rem;
+      gap: 2px;
+      border-radius: 14px;
+    }
+    .dock-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+    .dock-fab {
+      width: 48px;
+      height: 48px;
+    }
+    .dock-fab svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  @media (max-width: 340px) {
+    .action-row {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1215,7 +1392,7 @@
       </div>
     </header>
 
-    <!-- Live Visitor & Album Stats Strip -->
+    <!-- Live Visitor Stats Strip (2 compact pills on 1 clean row) -->
     <div class="stats-strip" role="status" aria-live="polite" aria-label="สถิติผู้เข้าใช้งาน">
       <div class="stat-pill is-live">
         <span class="live-dot" aria-hidden="true"></span>
@@ -1228,12 +1405,6 @@
         <span data-i18n="statVisitsLabel">เข้าใช้ทั้งหมด</span>
         <strong id="statTotalVisits">—</strong>
         <span data-i18n="statVisitsUnit">ครั้ง</span>
-      </div>
-      <div class="stat-pill">
-        <span aria-hidden="true">🖼️</span>
-        <span data-i18n="statPhotosLabel">ภาพในอัลบั้ม</span>
-        <strong id="statTotalPhotos">—</strong>
-        <span data-i18n="statPhotosUnit">รูป</span>
       </div>
     </div>
 
@@ -1289,7 +1460,7 @@
                 <rect x="3" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"/>
                 <rect x="14" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"/>
               </svg>
-              <span data-i18n="btnViewAll">ดูภาพทั้งหมด (View All Images)</span>
+              <span data-i18n="btnViewAll">ดูภาพทั้งหมด</span>
               <span id="viewAllCountBadge" class="view-all-badge" style="display:none;">0</span>
             </span>
             <span class="btn-view-all-sub" data-i18n="btnViewAllSub">ไม่สะดวกส่งภาพใบหน้า? เปิดดูและดาวน์โหลดภาพทั้งหมดได้เลย</span>
@@ -1592,8 +1763,8 @@
       btnCamera: "ถ่ายภาพใบหน้า",
       btnUpload: "นำเข้าภาพถ่าย",
       orBrowse: "หรือเปิดดูภาพทั้งหมด",
-      btnViewAll: "ดูภาพทั้งหมด (View All Images)",
-      btnViewAllSub: "ไม่สะดวกส่งภาพใบหน้า? เปิดดูและดาวน์โหลดภาพทั้งหมดได้เลย",
+      btnViewAll: "ดูภาพทั้งหมด",
+      btnViewAllSub: "ไม่สะดวกส่งภาพ? เปิดดูและดาวน์โหลดภาพทั้งหมดได้เลย",
       btnHelp: "วิธีการค้นหา",
       galleryTitle: "อัลบั้มภาพของคุณ",
       galleryAllTitle: "ภาพทั้งหมดในอัลบั้ม",
@@ -1699,7 +1870,6 @@
   function renderStatsBar() {
     $("statActiveUsers").textContent = formatNum(state.activeUsers);
     $("statTotalVisits").textContent = formatNum(state.totalVisits);
-    $("statTotalPhotos").textContent = formatNum(state.totalAlbumPhotos);
     const badge = $("viewAllCountBadge");
     if (state.totalAlbumPhotos > 0) {
       badge.style.display = "inline-flex";
