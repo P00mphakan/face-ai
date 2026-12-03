@@ -99,35 +99,111 @@
     color: var(--text-muted);
   }
 
-  .event-picker-wrap {
+  .topbar-right {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
-  .event-select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background: rgba(255, 255, 255, 0.10);
-    color: #fff;
+  .album-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--radius-pill);
+    padding: 9px 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    backdrop-filter: blur(12px);
+    white-space: nowrap;
+  }
+  .lang-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #ede9fe;
     border: 1px solid var(--border);
     border-radius: var(--radius-pill);
-    padding: 9px 34px 9px 14px;
+    padding: 9px 13px;
     font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: 0.78rem;
+    font-weight: 600;
     cursor: pointer;
-    max-width: 290px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23E9D5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
+    backdrop-filter: blur(12px);
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
-  .event-select::-ms-expand {
-    display: none;
+  .lang-pill:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.34);
   }
-  .event-select option {
-    background: #1f123d;
-    color: #fff;
+  .lang-pill:focus-visible,
+  .dock-btn:focus-visible,
+  .dock-fab:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .btn-view-all:focus-visible,
+  .tool-btn:focus-visible,
+  .day-chip:focus-visible,
+  .btn-load-more:focus-visible {
+    outline: 2px solid #fde047;
+    outline-offset: 2px;
+  }
+
+  /* ===== Live Visitor & Album Stats Strip ===== */
+  .stats-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ede9fe;
+    font-size: 0.76rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+  }
+  .stat-pill strong {
+    color: #ffffff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-pill.is-live {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(74, 222, 128, 0.36);
+    color: #d1fae5;
+  }
+  .stat-pill.is-live strong {
+    color: #6ee7b7;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    flex-shrink: 0;
+    animation: livePulse 2s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.84); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot { animation: none; }
   }
 
   /* ===== Hero Search Card ===== */
@@ -249,10 +325,72 @@
     transform: translateY(-1px);
   }
   .btn-primary:disabled,
-  .btn-secondary:disabled {
+  .btn-secondary:disabled,
+  .btn-view-all:disabled {
     opacity: 0.55;
     cursor: not-allowed;
     transform: none;
+  }
+
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 14px;
+    color: rgba(216, 200, 245, 0.72);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+  .or-divider::before,
+  .or-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .btn-view-all {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(196, 181, 253, 0.36);
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
+  }
+  .btn-view-all:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(254, 240, 138, 0.55);
+    transform: translateY(-1px);
+  }
+  .btn-view-all-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.90rem;
+    font-weight: 600;
+  }
+  .view-all-badge {
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(234, 179, 8, 0.22);
+    border: 1px solid rgba(254, 240, 138, 0.42);
+    color: var(--gold-soft);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .btn-view-all-sub {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    font-weight: 400;
   }
 
   .help-pill {
@@ -414,6 +552,82 @@
     cursor: not-allowed;
   }
 
+  .day-filter-bar {
+    width: 100%;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .day-filter-bar.visible {
+    display: flex;
+  }
+  .day-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e9d5ff;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+  .day-chip:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .day-chip.is-active {
+    background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+    border-color: rgba(254, 240, 138, 0.55);
+    color: #ffffff;
+  }
+
+  .photo-card.is-deferred {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 220px;
+  }
+
+  .load-more-wrap {
+    margin-top: 18px;
+    display: none;
+    justify-content: center;
+  }
+  .load-more-wrap.visible {
+    display: flex;
+  }
+  .btn-load-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(254, 240, 138, 0.42);
+    background: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-load-more:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-1px);
+  }
+  .btn-load-more:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
   .photo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -563,17 +777,40 @@
   .dock-btn:active {
     transform: scale(0.96);
   }
-  .dock-btn.is-active {
+  .dock-btn.is-active,
+  .dock-btn[aria-current="page"] {
     color: #4c1d95;
+    background: rgba(109, 40, 217, 0.10);
+    font-weight: 700;
   }
-  .dock-btn.is-active::after {
+  .dock-btn.is-active::after,
+  .dock-btn[aria-current="page"]::after {
     content: "";
     position: absolute;
     bottom: 3px;
-    width: 16px;
-    height: 2.5px;
+    width: 18px;
+    height: 3px;
     border-radius: 999px;
     background: #6d28d9;
+  }
+  .dock-badge {
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #6d28d9;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    display: none;
+    place-items: center;
+    line-height: 1;
+  }
+  .dock-badge.show {
+    display: grid;
   }
   .dock-fab-slot {
     display: flex;
@@ -955,25 +1192,52 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Brand + Event Picker -->
+    <!-- Top Brand + Single Clean Album Pill + Language Toggle -->
     <header class="topbar">
       <div class="brand-pill">
         <div class="brand-mark">CE</div>
         <div class="brand-text">
           <span class="brand-title">CE DENT CMU</span>
-          <span class="brand-sub" data-i18n="brandSub">Event Photo AI Search</span>
+          <span class="brand-sub" data-i18n="brandSub">ค้นหาภาพงานประชุมด้วย AI</span>
         </div>
       </div>
 
-      <div class="event-picker-wrap">
-        <label for="eventSelect" class="hidden-input">เลือกงานอีเวนต์</label>
-        <select id="eventSelect" class="event-select" aria-label="เลือกงานอีเวนต์">
-          <option value="">กำลังโหลดรายการงาน...</option>
-        </select>
+      <div class="topbar-right">
+        <div class="album-pill" id="albumNamePill" aria-label="ชื่ออัลบั้ม">CE-NEO-HEXA 2026</div>
+        <button type="button" id="btnToggleLang" class="lang-pill" aria-label="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
+            <ellipse cx="12" cy="12" rx="3.8" ry="9" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M3.5 9.2h17M3.5 14.8h17" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+          <span id="langLabel">EN</span>
+        </button>
       </div>
     </header>
 
-    <!-- Centered Face Search Card -->
+    <!-- Live Visitor & Album Stats Strip -->
+    <div class="stats-strip" role="status" aria-live="polite" aria-label="สถิติผู้เข้าใช้งาน">
+      <div class="stat-pill is-live">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span data-i18n="statOnlineLabel">ออนไลน์ขณะนี้</span>
+        <strong id="statActiveUsers">—</strong>
+        <span data-i18n="statOnlineUnit">คน</span>
+      </div>
+      <div class="stat-pill">
+        <span aria-hidden="true">👥</span>
+        <span data-i18n="statVisitsLabel">เข้าใช้ทั้งหมด</span>
+        <strong id="statTotalVisits">—</strong>
+        <span data-i18n="statVisitsUnit">ครั้ง</span>
+      </div>
+      <div class="stat-pill">
+        <span aria-hidden="true">🖼️</span>
+        <span data-i18n="statPhotosLabel">ภาพในอัลบั้ม</span>
+        <strong id="statTotalPhotos">—</strong>
+        <span data-i18n="statPhotosUnit">รูป</span>
+      </div>
+    </div>
+
+    <!-- Centered Face Search + View All Images Card -->
     <main>
       <section class="hero-section" id="searchSection">
         <div class="hero-card">
@@ -1015,6 +1279,22 @@
             </button>
           </div>
 
+          <div class="or-divider"><span data-i18n="orBrowse">หรือเปิดดูภาพทั้งหมด</span></div>
+
+          <button type="button" id="btnViewAll" class="btn-view-all">
+            <span class="btn-view-all-main">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span data-i18n="btnViewAll">ดูภาพทั้งหมด (View All Images)</span>
+              <span id="viewAllCountBadge" class="view-all-badge" style="display:none;">0</span>
+            </span>
+            <span class="btn-view-all-sub" data-i18n="btnViewAllSub">ไม่สะดวกส่งภาพใบหน้า? เปิดดูและดาวน์โหลดภาพทั้งหมดได้เลย</span>
+          </button>
+
           <input id="cameraFileInput" class="hidden-input" type="file" accept="image/*" capture="user" />
           <input id="uploadFileInput" class="hidden-input" type="file" accept="image/*" />
 
@@ -1031,11 +1311,11 @@
         </button>
       </section>
 
-      <!-- Matched Results Gallery -->
+      <!-- Matched Results / All Album Photos Gallery -->
       <section class="gallery-section" id="gallerySection">
         <div class="gallery-bar">
           <div class="gallery-heading">
-            <span data-i18n="galleryTitle">อัลบั้มภาพของคุณ</span>
+            <span id="galleryTitleText" data-i18n="galleryTitle">อัลบั้มภาพของคุณ</span>
             <span id="resultCountBadge" class="count-badge">0 รูป</span>
           </div>
           <div class="gallery-tools">
@@ -1048,30 +1328,37 @@
               📦 <span data-i18n="btnDownloadZip">ดาวน์โหลด .zip</span> (<span id="zipBtnCount">0</span>)
             </button>
           </div>
+          <div id="dayFilterBar" class="day-filter-bar" role="group" aria-label="กรองตามวัน"></div>
           <div id="downloadHint" class="download-hint"></div>
         </div>
         <div id="photoGrid" class="photo-grid"></div>
+        <div id="loadMoreWrap" class="load-more-wrap">
+          <button type="button" id="btnLoadMore" class="btn-load-more">
+            <span id="loadMoreLabel">โหลดภาพเพิ่มเติม</span>
+          </button>
+        </div>
       </section>
     </main>
   </div>
 
-  <!-- Floating Bottom Dock (Symmetric 5-Column Grid + Vector Icons) -->
+  <!-- Floating Bottom Dock (Reorganized Symmetric 5-Column Grid) -->
   <nav class="bottom-dock" aria-label="เมนูหลัก">
-    <button type="button" class="dock-btn" id="dockGallery">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/>
-        <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
-        <path d="m21 16-4.8-4.8a1.2 1.2 0 0 0-1.7 0L7 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span data-i18n="dockGallery">ผลลัพธ์</span>
-    </button>
-
-    <button type="button" class="dock-btn is-active" id="dockSearch">
+    <button type="button" class="dock-btn is-active" id="dockSearch" aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
         <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <span data-i18n="dockSearch">ค้นหา</span>
+    </button>
+
+    <button type="button" class="dock-btn" id="dockAll">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/>
+      </svg>
+      <span data-i18n="dockAll">ภาพทั้งหมด</span>
     </button>
 
     <div class="dock-fab-slot">
@@ -1084,6 +1371,16 @@
       </button>
     </div>
 
+    <button type="button" class="dock-btn" id="dockGallery">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
+        <path d="m21 16-4.8-4.8a1.2 1.2 0 0 0-1.7 0L7 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span data-i18n="dockGallery">รูปของฉัน</span>
+      <span id="dockMyBadge" class="dock-badge">0</span>
+    </button>
+
     <button type="button" class="dock-btn" id="dockHelp">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
@@ -1091,15 +1388,6 @@
         <circle cx="12" cy="17.1" r="1" fill="currentColor"/>
       </svg>
       <span data-i18n="dockHelp">วิธีใช้</span>
-    </button>
-
-    <button type="button" class="dock-btn" id="dockLang">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
-        <ellipse cx="12" cy="12" rx="3.8" ry="9" stroke="currentColor" stroke-width="1.7"/>
-        <path d="M3.5 9.2h17M3.5 14.8h17" stroke="currentColor" stroke-width="1.7"/>
-      </svg>
-      <span id="langLabel">EN</span>
     </button>
   </nav>
 
@@ -1221,13 +1509,16 @@
 
 <script>
 (() => {
-  const DEFAULT_EVENT_ID = "ce_neo_hexa_2026_dec2";
+  const DEFAULT_EVENT_ID = "all";
+  const DEFAULT_ALBUM_NAME = "CE-NEO-HEXA 2026";
   const INJECTED_API_BASE = "https://widely-rss-webcams-bookmarks.trycloudflare.com";
   const urlParams = new URLSearchParams(window.location.search);
   const pathMatch = /^\/(?:portal|gallery)\/([^/?#]+)/i.exec(window.location.pathname || "");
   let API_BASE = (urlParams.get("api") || INJECTED_API_BASE || "").replace(/\/+$/, "");
 
   const MAX_DIRECT_PHOTOS = 20;
+  const BROWSE_PAGE_SIZE = 60;
+  const HEARTBEAT_INTERVAL_MS = 25000;
 
   function resolveApiUrl(rawUrl) {
     const s = String(rawUrl || "").trim();
@@ -1236,13 +1527,14 @@
     return `${API_BASE}${s.startsWith("/") ? "" : "/"}${s}`;
   }
 
-  function normalizePhotoItem(p) {
+  function normalizePhotoItem(p, tokenOverride = "") {
+    const tok = tokenOverride || state.token;
     const pid = String(p.photo_id || "");
-    const fallbackPreview = state.token && pid
-      ? `/api/v1/public/media/${encodeURIComponent(state.token)}/preview/${encodeURIComponent(pid)}`
+    const fallbackPreview = tok && pid
+      ? `/api/v1/public/media/${encodeURIComponent(tok)}/preview/${encodeURIComponent(pid)}`
       : "";
-    const fallbackOriginal = state.token && pid
-      ? `/api/v1/public/media/${encodeURIComponent(state.token)}/original/${encodeURIComponent(pid)}`
+    const fallbackOriginal = tok && pid
+      ? `/api/v1/public/media/${encodeURIComponent(tok)}/original/${encodeURIComponent(pid)}`
       : "";
     return {
       photo_id: pid,
@@ -1255,10 +1547,25 @@
 
   const state = {
     lang: "th",
+    albumName: DEFAULT_ALBUM_NAME,
     events: [],
-    eventId: urlParams.get("event_id") || (pathMatch ? decodeURIComponent(pathMatch[1]) : "") || DEFAULT_EVENT_ID || "",
+    totalAlbumPhotos: 0,
+    totalVisits: null,
+    activeUsers: null,
+    eventId: urlParams.get("event_id") || (pathMatch ? decodeURIComponent(pathMatch[1]) : "") || DEFAULT_EVENT_ID,
+    galleryMode: "search", // "search" | "browse"
     token: "",
     photos: [],
+    // Separate caches so switching between "All Images" and "My Photos" is instant
+    searchCache: { token: "", photos: [] },
+    browseCache: {
+      eventFilter: "all",
+      token: "",
+      photos: [],
+      total: 0,
+      hasMore: false,
+      loading: false,
+    },
     selectMode: false,
     selectedIds: new Set(),
     lightboxIdx: 0,
@@ -1271,15 +1578,25 @@
 
   const I18N = {
     th: {
-      pageTitle: "CE DENT CMU • ค้นหาภาพงานประชุมด้วยใบหน้า",
-      loadingEvent: "กำลังโหลดข้อมูลงาน...",
+      pageTitle: "CE DENT CMU • CE-NEO-HEXA 2026",
+      loadingEvent: "กำลังโหลดข้อมูลอัลบั้ม...",
       brandSub: "ค้นหาภาพงานประชุมด้วย AI",
+      statOnlineLabel: "ออนไลน์ขณะนี้",
+      statOnlineUnit: "คน",
+      statVisitsLabel: "เข้าใช้ทั้งหมด",
+      statVisitsUnit: "ครั้ง",
+      statPhotosLabel: "ภาพในอัลบั้ม",
+      statPhotosUnit: "รูป",
       heroTitle: "เลือกวิธีค้นหาภาพด้วยใบหน้า",
       heroDesc: "ถ่ายภาพเซลฟี่หน้าตรง หรือนำเข้าภาพถ่ายของคุณ เพื่อค้นหารูปภาพภายในงานประชุม",
       btnCamera: "ถ่ายภาพใบหน้า",
       btnUpload: "นำเข้าภาพถ่าย",
+      orBrowse: "หรือเปิดดูภาพทั้งหมด",
+      btnViewAll: "ดูภาพทั้งหมด (View All Images)",
+      btnViewAllSub: "ไม่สะดวกส่งภาพใบหน้า? เปิดดูและดาวน์โหลดภาพทั้งหมดได้เลย",
       btnHelp: "วิธีการค้นหา",
       galleryTitle: "อัลบั้มภาพของคุณ",
+      galleryAllTitle: "ภาพทั้งหมดในอัลบั้ม",
       btnSelect: "เลือกรูป",
       btnSelectAll: "เลือกทั้งหมด",
       btnSave: "บันทึก",
@@ -1288,8 +1605,9 @@
       btnNext: "ถัดไป →",
       btnJpgFile: "ไฟล์ .jpg",
       btnNativeCam: "สลับใช้กล้องมือถือ",
-      dockGallery: "ผลลัพธ์",
       dockSearch: "ค้นหา",
+      dockAll: "ภาพทั้งหมด",
+      dockGallery: "รูปของฉัน",
       dockHelp: "วิธีใช้",
       helpTitle: "เคล็ดลับค้นหาภาพให้แม่นยำ & ความเป็นส่วนตัว",
       tip1Title: "1. หน้าตรงชัดเจน",
@@ -1300,22 +1618,32 @@
       tip3Desc: "ไม่ใส่แมสก์หรือแว่นตากันแดด",
       tip4Title: "4. ถ่ายภาพคนเดียว",
       tip4Desc: "1 ภาพต่อ 1 ใบหน้าเท่านั้น",
-      pdpaNotice: "🔒 ความเป็นส่วนตัว (PDPA): ระบบประมวลผลใบหน้าเพื่อค้นหาเฉพาะภาพที่มีคุณปรากฏอยู่ในงานประชุมเท่านั้น ไม่เปิดเผยภาพของผู้อื่น และไม่บันทึกไฟล์เซลฟี่ของคุณไว้บนเซิร์ฟเวอร์ครับ",
+      pdpaNotice: "🔒 ความเป็นส่วนตัว (PDPA): ภาพเซลฟี่ของคุณใช้เพื่อประมวลผลค้นหาภาพเท่านั้น ไม่มีการบันทึกไฟล์เซลฟี่ไว้บนเซิร์ฟเวอร์ และหากไม่สะดวกส่งภาพใบหน้า สามารถกด \"ดูภาพทั้งหมด\" เพื่อเปิดดูอัลบั้มได้โดยตรงครับ",
       camTitle: "จัดใบหน้าให้อยู่ในกรอบแล้วกดถ่าย",
       btnSnap: "ถ่ายภาพและค้นหา",
       shareReadyTitle: "เตรียมภาพเรียบร้อยแล้ว",
       btnFallbackFiles: "ดาวน์โหลดเป็นไฟล์ .jpg แทน",
     },
     en: {
-      pageTitle: "CE DENT CMU • Event Photo AI Search",
-      loadingEvent: "Loading event...",
+      pageTitle: "CE DENT CMU • CE-NEO-HEXA 2026",
+      loadingEvent: "Loading album...",
       brandSub: "Event Photo AI Search",
+      statOnlineLabel: "Online now",
+      statOnlineUnit: "users",
+      statVisitsLabel: "Total visits",
+      statVisitsUnit: "",
+      statPhotosLabel: "Album photos",
+      statPhotosUnit: "",
       heroTitle: "Find Your Event Photos by Face",
       heroDesc: "Take a front-facing selfie or upload a photo to find all your moments from the conference.",
       btnCamera: "Take Selfie",
       btnUpload: "Import Photo",
+      orBrowse: "or browse the full gallery",
+      btnViewAll: "View All Images",
+      btnViewAllSub: "Prefer not to upload a selfie? Browse and download all photos directly",
       btnHelp: "How to Search",
       galleryTitle: "Your Matched Photos",
+      galleryAllTitle: "All Album Photos",
       btnSelect: "Select",
       btnSelectAll: "Select All",
       btnSave: "Save",
@@ -1324,8 +1652,9 @@
       btnNext: "Next →",
       btnJpgFile: ".jpg File",
       btnNativeCam: "Use Phone Camera",
-      dockGallery: "Results",
       dockSearch: "Search",
+      dockAll: "All Photos",
+      dockGallery: "My Photos",
       dockHelp: "Guide",
       helpTitle: "Selfie Tips & Privacy (PDPA)",
       tip1Title: "1. Clear Front Face",
@@ -1336,7 +1665,7 @@
       tip3Desc: "Remove face mask and sunglasses",
       tip4Title: "4. Single Person Only",
       tip4Desc: "One face per photo for accuracy",
-      pdpaNotice: "🔒 Privacy (PDPA): Your selfie is processed only to find photos containing your face in this conference album. Other attendees' photos remain private and your selfie is not stored on the server.",
+      pdpaNotice: "🔒 Privacy (PDPA): Your selfie is used strictly for face matching and is never stored on the server. If you prefer not to upload a photo, tap \"View All Images\" to browse the gallery directly.",
       camTitle: "Center your face inside the oval",
       btnSnap: "Capture & Search",
       shareReadyTitle: "Photos Ready to Save",
@@ -1362,20 +1691,45 @@
     dlg.addEventListener("close", () => { dlg.returnValue = ""; });
   }
 
+  function formatNum(n) {
+    if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+    return Number(n).toLocaleString("en-US");
+  }
+
+  function renderStatsBar() {
+    $("statActiveUsers").textContent = formatNum(state.activeUsers);
+    $("statTotalVisits").textContent = formatNum(state.totalVisits);
+    $("statTotalPhotos").textContent = formatNum(state.totalAlbumPhotos);
+    const badge = $("viewAllCountBadge");
+    if (state.totalAlbumPhotos > 0) {
+      badge.style.display = "inline-flex";
+      badge.textContent = state.lang === "th"
+        ? `${formatNum(state.totalAlbumPhotos)} รูป`
+        : `${formatNum(state.totalAlbumPhotos)}`;
+    } else {
+      badge.style.display = "none";
+    }
+  }
+
   function applyLang() {
     const dict = I18N[state.lang];
     document.documentElement.lang = state.lang;
     document.title = dict.pageTitle;
     for (const el of document.querySelectorAll("[data-i18n]")) {
       const k = el.getAttribute("data-i18n");
-      if (dict[k]) el.textContent = dict[k];
+      if (dict[k] !== undefined) el.textContent = dict[k];
     }
-    $("eventSelect").setAttribute("aria-label", state.lang === "th" ? "เลือกงานอีเวนต์" : "Select event");
     $("dockCamera").setAttribute("aria-label", state.lang === "th" ? "ถ่ายภาพใบหน้า" : "Take selfie");
     $("langLabel").textContent = state.lang === "th" ? "EN" : "TH";
+    $("albumNamePill").textContent = state.albumName;
     updateEventChip();
+    renderStatsBar();
+    updateGalleryHeader();
+    if (state.galleryMode === "browse") {
+      renderDayFilterBar();
+      updateLoadMoreUi();
+    }
     if (state.photos.length) {
-      $("resultCountBadge").textContent = `${state.photos.length} ${state.lang === "th" ? "รูป" : "photos"}`;
       updateSelectionUi();
       if ($("lightboxDialog").open) {
         updateLightboxHeader();
@@ -1396,22 +1750,94 @@
   }
 
   function updateEventChip() {
-    const ev = state.events.find((e) => e.event_id === state.eventId);
-    if (ev) {
-      const statusText = ev.is_ended
-        ? (state.lang === "th"
-            ? `เหลือ ${Math.max(0, ev.days_left ?? 0)} วัน`
-            : `${Math.max(0, ev.days_left ?? 0)}d left`)
-        : (state.lang === "th"
-            ? `${ev.indexed_photos} รูป`
-            : `${ev.indexed_photos} photos`);
-      $("eventMetaChip").textContent = `${ev.name} • ${statusText}`;
+    const total = state.totalAlbumPhotos;
+    if (total > 0) {
+      const statusText = state.lang === "th"
+        ? `พร้อมค้นหา ${formatNum(total)} รูป`
+        : `${formatNum(total)} photos ready`;
+      $("eventMetaChip").textContent = `${state.albumName} • ${statusText}`;
     } else if (state.events.length === 0) {
       $("eventMetaChip").textContent = I18N[state.lang].loadingEvent;
     } else {
-      $("eventMetaChip").textContent = "CE DENT CMU Event Gallery";
+      $("eventMetaChip").textContent = state.albumName;
     }
   }
+
+  function getClientPresenceIds() {
+    let cid = "";
+    let vid = "";
+    let isNewVisit = false;
+    try {
+      cid = sessionStorage.getItem("ce_presence_cid") || "";
+      if (!cid) {
+        cid = (crypto.randomUUID ? crypto.randomUUID() : `c_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
+        sessionStorage.setItem("ce_presence_cid", cid);
+      }
+      vid = sessionStorage.getItem("ce_presence_vid") || "";
+      if (!vid) {
+        vid = (crypto.randomUUID ? crypto.randomUUID() : `v_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
+        sessionStorage.setItem("ce_presence_vid", vid);
+      }
+      isNewVisit = !sessionStorage.getItem("ce_visit_counted");
+    } catch {
+      cid = `c_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      vid = cid;
+      isNewVisit = true;
+    }
+    return { cid, vid, isNewVisit };
+  }
+
+  let presenceTimer = null;
+  async function sendPresenceHeartbeat() {
+    if (!API_BASE) return;
+    const { cid, vid, isNewVisit } = getClientPresenceIds();
+    try {
+      const resp = await fetch(`${API_BASE}/api/v1/public/presence/heartbeat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          client_id: cid,
+          visit_id: vid,
+          is_new_visit: isNewVisit,
+        }),
+        cache: "no-store",
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (isNewVisit) {
+        try { sessionStorage.setItem("ce_visit_counted", "1"); } catch {}
+      }
+      if (typeof data.total_visits === "number") state.totalVisits = data.total_visits;
+      if (typeof data.active_users === "number") state.activeUsers = data.active_users;
+      renderStatsBar();
+    } catch {}
+  }
+
+  function startPresenceLoop() {
+    if (presenceTimer) clearInterval(presenceTimer);
+    sendPresenceHeartbeat();
+    presenceTimer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        sendPresenceHeartbeat();
+      }
+    }, HEARTBEAT_INTERVAL_MS);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      sendPresenceHeartbeat();
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (!API_BASE || !navigator.sendBeacon) return;
+    try {
+      const cid = sessionStorage.getItem("ce_presence_cid");
+      if (!cid) return;
+      const blob = new Blob([JSON.stringify({ client_id: cid })], { type: "text/plain;charset=UTF-8" });
+      navigator.sendBeacon(`${API_BASE}/api/v1/public/presence/leave`, blob);
+    } catch {}
+  });
 
   async function loadEvents() {
     try {
@@ -1419,27 +1845,238 @@
       if (!resp.ok) throw new Error("Cannot load events");
       const data = await resp.json();
       state.events = Array.isArray(data.events) ? data.events : [];
-      const sel = $("eventSelect");
-      sel.innerHTML = "";
-      if (state.events.length === 0) {
-        sel.innerHTML = `<option value="">${state.lang === "th" ? "ยังไม่มีงานอีเวนต์ที่เปิดอยู่" : "No active events"}</option>`;
-        updateEventChip();
-        return;
-      }
-      for (const ev of state.events) {
-        const opt = document.createElement("option");
-        opt.value = ev.event_id;
-        opt.textContent = ev.name;
-        sel.appendChild(opt);
-      }
-      if (!state.eventId || !state.events.some((e) => e.event_id === state.eventId)) {
-        state.eventId = state.events[0].event_id;
-      }
-      sel.value = state.eventId;
+      state.albumName = DEFAULT_ALBUM_NAME;
+      state.totalAlbumPhotos = typeof data.total_indexed_photos === "number"
+        ? data.total_indexed_photos
+        : state.events.reduce((acc, ev) => acc + Number(ev.indexed_photos || 0), 0);
+      if (typeof data.total_visits === "number") state.totalVisits = data.total_visits;
+      if (typeof data.active_users === "number") state.activeUsers = data.active_users;
+      $("albumNamePill").textContent = state.albumName;
       updateEventChip();
+      renderStatsBar();
+    } catch {
+      $("albumNamePill").textContent = state.albumName;
+      $("eventMetaChip").textContent = state.albumName;
+    }
+  }
+
+  function updateGalleryHeader() {
+    const titleEl = $("galleryTitleText");
+    const badgeEl = $("resultCountBadge");
+    if (state.galleryMode === "browse") {
+      titleEl.textContent = `${I18N[state.lang].galleryAllTitle} • ${state.albumName}`;
+      const shown = state.photos.length;
+      const total = Math.max(shown, state.browseCache.total || shown);
+      badgeEl.textContent = state.lang === "th"
+        ? `แสดง ${formatNum(shown)} / ${formatNum(total)} รูป`
+        : `${formatNum(shown)} / ${formatNum(total)} photos`;
+    } else {
+      titleEl.textContent = I18N[state.lang].galleryTitle;
+      badgeEl.textContent = state.lang === "th"
+        ? `${formatNum(state.photos.length)} รูป`
+        : `${formatNum(state.photos.length)} photos`;
+    }
+  }
+
+  function updateDockMyBadge() {
+    const cnt = state.searchCache.photos.length;
+    const badge = $("dockMyBadge");
+    if (cnt > 0) {
+      badge.textContent = cnt > 99 ? "99+" : String(cnt);
+      badge.classList.add("show");
+    } else {
+      badge.classList.remove("show");
+    }
+  }
+
+  function formatDayChipLabel(ev) {
+    // Extract concise day label like "2 ธ.ค." or "3 ธ.ค." from event name or id
+    const m = /\(([^)]+)\)/.exec(ev.name || "");
+    if (m) return m[1].replace(/\s*2569\s*/g, "").trim();
+    if (/dec2/i.test(ev.event_id)) return state.lang === "th" ? "2 ธ.ค." : "Dec 2";
+    if (/dec3/i.test(ev.event_id)) return state.lang === "th" ? "3 ธ.ค." : "Dec 3";
+    return ev.name || ev.event_id;
+  }
+
+  function renderDayFilterBar() {
+    const bar = $("dayFilterBar");
+    if (state.galleryMode !== "browse" || state.events.length <= 1) {
+      bar.classList.remove("visible");
+      bar.innerHTML = "";
+      return;
+    }
+    bar.classList.add("visible");
+    bar.innerHTML = "";
+
+    const filters = [
+      {
+        id: "all",
+        label: state.lang === "th"
+          ? `ทั้งหมด (${formatNum(state.totalAlbumPhotos)})`
+          : `All (${formatNum(state.totalAlbumPhotos)})`,
+      },
+      ...state.events.map((ev) => ({
+        id: ev.event_id,
+        label: `${formatDayChipLabel(ev)} (${formatNum(ev.indexed_photos || 0)})`,
+      })),
+    ];
+
+    for (const f of filters) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day-chip" + (state.browseCache.eventFilter === f.id ? " is-active" : "");
+      btn.textContent = f.label;
+      btn.addEventListener("click", () => {
+        if (state.browseCache.eventFilter === f.id && state.browseCache.photos.length) return;
+        openBrowseAll(f.id, true);
+      });
+      bar.appendChild(btn);
+    }
+  }
+
+  function createPhotoCardElement(p, idx, isBrowseMode) {
+    const card = document.createElement("div");
+    card.className = "photo-card" + (idx >= 8 ? " is-deferred" : "");
+    card.dataset.photoId = p.photo_id;
+    const scoreHtml = !isBrowseMode && p.score > 0
+      ? `<span class="score-tag">${(p.score * 100).toFixed(0)}%</span>`
+      : "";
+    card.innerHTML = `
+      <img src="${p.preview_url}" alt="Event photo ${idx + 1}" loading="lazy" decoding="async" />
+      ${scoreHtml}
+      <span class="check-circle"></span>
+      <span class="center-check-mark" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    `;
+    card.addEventListener("click", () => {
+      if (state.selectMode) {
+        if (state.selectedIds.has(p.photo_id)) state.selectedIds.delete(p.photo_id);
+        else state.selectedIds.add(p.photo_id);
+        state.photoBatchOffset = 0;
+        syncGallerySelectionDom();
+        updateSelectionUi();
+      } else {
+        openLightbox(idx);
+      }
+    });
+    return card;
+  }
+
+  function updateLoadMoreUi() {
+    const wrap = $("loadMoreWrap");
+    const btn = $("btnLoadMore");
+    const lbl = $("loadMoreLabel");
+    if (state.galleryMode !== "browse" || !state.browseCache.hasMore) {
+      wrap.classList.remove("visible");
+      return;
+    }
+    wrap.classList.add("visible");
+    btn.disabled = state.browseCache.loading;
+    const remaining = Math.max(0, state.browseCache.total - state.browseCache.photos.length);
+    if (state.browseCache.loading) {
+      lbl.textContent = state.lang === "th" ? "กำลังโหลดภาพเพิ่ม..." : "Loading more photos...";
+    } else {
+      lbl.textContent = state.lang === "th"
+        ? `โหลดภาพเพิ่มเติม (เหลืออีก ${formatNum(remaining)} รูป)`
+        : `Load More Photos (${formatNum(remaining)} remaining)`;
+    }
+  }
+
+  async function fetchBrowsePage(reset = false) {
+    if (state.browseCache.loading) return;
+    state.browseCache.loading = true;
+    updateLoadMoreUi();
+
+    const offset = reset ? 0 : state.browseCache.photos.length;
+    const params = new URLSearchParams({
+      event_id: state.browseCache.eventFilter || "all",
+      offset: String(offset),
+      limit: String(BROWSE_PAGE_SIZE),
+    });
+    if (!reset && state.browseCache.token) {
+      params.set("token", state.browseCache.token);
+    }
+
+    try {
+      const resp = await fetch(`${API_BASE}/api/v1/public/browse?${params.toString()}`, {
+        cache: "no-store",
+      });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const data = await resp.json();
+      if (data.status !== "ok") {
+        throw new Error(data.message || "Cannot load album photos");
+      }
+
+      const tok = data.token || state.browseCache.token;
+      const newItems = (data.photos || []).map((p) => normalizePhotoItem(p, tok));
+
+      state.browseCache.token = tok;
+      state.browseCache.total = Number(data.total ?? newItems.length);
+      state.browseCache.hasMore = Boolean(data.has_more);
+
+      if (reset) {
+        state.browseCache.photos = newItems;
+        state.token = tok;
+        state.photos = state.browseCache.photos;
+        state.selectedIds.clear();
+        state.selectMode = false;
+        state.photoBatchOffset = 0;
+        renderGallery();
+      } else {
+        const startIdx = state.browseCache.photos.length;
+        state.browseCache.photos.push(...newItems);
+        state.token = tok;
+        state.photos = state.browseCache.photos;
+        const grid = $("photoGrid");
+        const frag = document.createDocumentFragment();
+        newItems.forEach((p, i) => {
+          frag.appendChild(createPhotoCardElement(p, startIdx + i, true));
+        });
+        grid.appendChild(frag);
+        updateGalleryHeader();
+        syncGallerySelectionDom();
+        updateSelectionUi();
+      }
+      hideStatus();
     } catch (err) {
-      $("eventSelect").innerHTML = `<option value="${state.eventId || ""}">CE DENT CMU Event</option>`;
-      $("eventMetaChip").textContent = "CE DENT CMU Event Gallery";
+      showStatus("error", state.lang === "th"
+        ? "⚠️ ระบบกำลังอัปเดตเมนู \"ดูภาพทั้งหมด\" บนเซิร์ฟเวอร์ กรุณาลองใหม่อีกครั้งครับ"
+        : "⚠️ Could not load all album photos yet. Please try again.");
+    } finally {
+      state.browseCache.loading = false;
+      updateLoadMoreUi();
+    }
+  }
+
+  async function openBrowseAll(eventFilter = null, forceReset = false) {
+    const targetFilter = eventFilter || state.browseCache.eventFilter || "all";
+    const filterChanged = targetFilter !== state.browseCache.eventFilter;
+    state.browseCache.eventFilter = targetFilter;
+    state.galleryMode = "browse";
+    setActiveDock("dockAll");
+
+    if (!forceReset && !filterChanged && state.browseCache.photos.length > 0 && state.browseCache.token) {
+      state.token = state.browseCache.token;
+      state.photos = state.browseCache.photos;
+      state.selectedIds.clear();
+      state.selectMode = false;
+      state.photoBatchOffset = 0;
+      renderGallery();
+      $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    showStatus("loading", state.lang === "th"
+      ? `กำลังเปิดอัลบั้มภาพทั้งหมด ${state.albumName}...`
+      : `Loading all photos in ${state.albumName}...`);
+    await fetchBrowsePage(true);
+    if (state.photos.length) {
+      $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -1449,35 +2086,52 @@
       : "Analyzing face and searching event photos...");
     $("btnTakePhoto").disabled = true;
     $("btnUploadPhoto").disabled = true;
+    $("btnViewAll").disabled = true;
 
     try {
-      const fd = new FormData();
-      fd.append("event_id", state.eventId || "");
-      fd.append("file", fileOrBlob, filename);
+      const doSearch = async (evId) => {
+        const fd = new FormData();
+        fd.append("event_id", evId);
+        fd.append("file", fileOrBlob, filename);
+        const resp = await fetch(`${API_BASE}/api/v1/public/search`, {
+          method: "POST",
+          body: fd,
+        });
+        return resp.json();
+      };
 
-      const resp = await fetch(`${API_BASE}/api/v1/public/search`, {
-        method: "POST",
-        body: fd,
-      });
-      const data = await resp.json();
+      let data = await doSearch(state.eventId || "all");
+      // Graceful fallback if backend hasn't been updated to accept "all" yet
+      if (data.status === "error_event_closed" && state.eventId === "all" && state.events.length > 0) {
+        data = await doSearch(state.events[0].event_id);
+      }
 
       if (data.status === "ok_matched") {
-        state.token = data.token || "";
-        state.photos = (data.photos || []).map(normalizePhotoItem);
+        const tok = data.token || "";
+        const matchedPhotos = (data.photos || []).map((p) => normalizePhotoItem(p, tok));
+        state.searchCache = { token: tok, photos: matchedPhotos };
+        state.galleryMode = "search";
+        state.token = tok;
+        state.photos = matchedPhotos;
         state.selectedIds.clear();
         state.selectMode = false;
         state.photoBatchOffset = 0;
+        updateDockMyBadge();
         const okMsg = state.lang === "th"
-          ? (data.message || `พบรูปของคุณทั้งหมด ${state.photos.length} รูปครับ`)
-          : `Found ${state.photos.length} matched photos!`;
+          ? `พบรูปของคุณในอัลบั้ม "${state.albumName}" ทั้งหมด ${matchedPhotos.length} รูปครับ`
+          : `Found ${matchedPhotos.length} matched photos in "${state.albumName}"!`;
         showStatus("success", `✅ ${okMsg}`);
         renderGallery();
         setActiveDock("dockGallery");
         $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (data.status === "ok_no_match") {
-        state.photos = [];
-        $("gallerySection").classList.remove("visible");
-        showStatus("error", `ℹ️ ${data.message || (state.lang === "th" ? "ยังไม่พบรูปของคุณในอัลบั้มนี้ครับ" : "No matching photos found yet.")}`);
+        state.searchCache = { token: "", photos: [] };
+        updateDockMyBadge();
+        if (state.galleryMode === "search") {
+          state.photos = [];
+          $("gallerySection").classList.remove("visible");
+        }
+        showStatus("error", `ℹ️ ${data.message || (state.lang === "th" ? "ยังไม่พบรูปของคุณในอัลบั้มนี้ครับ ลองกด \"ดูภาพทั้งหมด\" ได้เลย" : "No matching photos found yet. You can tap \"View All Images\" instead.")}`);
       } else {
         showStatus("error", `⚠️ ${data.message || (state.lang === "th" ? "ไม่สามารถค้นหาภาพได้ กรุณาลองใหม่อีกครั้งครับ" : "Search failed. Please try again.")}`);
       }
@@ -1488,6 +2142,7 @@
     } finally {
       $("btnTakePhoto").disabled = false;
       $("btnUploadPhoto").disabled = false;
+      $("btnViewAll").disabled = false;
     }
   }
 
@@ -1497,39 +2152,21 @@
     if (!state.photos.length) {
       sec.classList.remove("visible");
       grid.innerHTML = "";
+      updateLoadMoreUi();
       return;
     }
     sec.classList.add("visible");
-    $("resultCountBadge").textContent = `${state.photos.length} ${state.lang === "th" ? "รูป" : "photos"}`;
+    updateGalleryHeader();
+    renderDayFilterBar();
+    updateLoadMoreUi();
     grid.innerHTML = "";
 
+    const isBrowse = state.galleryMode === "browse";
+    const frag = document.createDocumentFragment();
     state.photos.forEach((p, idx) => {
-      const card = document.createElement("div");
-      card.className = "photo-card";
-      card.dataset.photoId = p.photo_id;
-      card.innerHTML = `
-        <img src="${p.preview_url}" alt="Event photo ${idx + 1}" loading="lazy" decoding="async" />
-        <span class="score-tag">${(p.score * 100).toFixed(0)}%</span>
-        <span class="check-circle"></span>
-        <span class="center-check-mark" aria-hidden="true">
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
-            <path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      `;
-      card.addEventListener("click", () => {
-        if (state.selectMode) {
-          if (state.selectedIds.has(p.photo_id)) state.selectedIds.delete(p.photo_id);
-          else state.selectedIds.add(p.photo_id);
-          state.photoBatchOffset = 0;
-          syncGallerySelectionDom();
-          updateSelectionUi();
-        } else {
-          openLightbox(idx);
-        }
-      });
-      grid.appendChild(card);
+      frag.appendChild(createPhotoCardElement(p, idx, isBrowse));
     });
+    grid.appendChild(frag);
     syncGallerySelectionDom();
     updateSelectionUi();
   }
@@ -1606,9 +2243,15 @@
   function updateLightboxHeader() {
     const p = state.photos[state.lightboxIdx];
     if (!p) return;
+    const scoreSuffix = state.galleryMode === "search" && p.score > 0
+      ? ` (${(p.score * 100).toFixed(1)}%)`
+      : "";
+    const totalShown = state.galleryMode === "browse"
+      ? Math.max(state.photos.length, state.browseCache.total || state.photos.length)
+      : state.photos.length;
     $("lightboxTitle").textContent = state.lang === "th"
-      ? `ภาพที่ ${state.lightboxIdx + 1} / ${state.photos.length} (${(p.score * 100).toFixed(1)}%)`
-      : `Photo ${state.lightboxIdx + 1} / ${state.photos.length} (${(p.score * 100).toFixed(1)}%)`;
+      ? `ภาพที่ ${state.lightboxIdx + 1} / ${totalShown}${scoreSuffix}`
+      : `Photo ${state.lightboxIdx + 1} / ${totalShown}${scoreSuffix}`;
   }
 
   function openLightbox(idx) {
@@ -1880,7 +2523,8 @@
     sheetState.targets = targets;
     sheetState.preparedFiles = [];
     sheetState.preparedZipBlob = null;
-    sheetState.preparedZipName = `${state.eventId || "event"}_${count}_photos.zip`;
+    const zipPrefix = (state.albumName || state.eventId || "event").replace(/[^a-zA-Z0-9_-]+/g, "-");
+    sheetState.preparedZipName = `${zipPrefix}_${count}_photos.zip`;
     sheetState.abortCtrl = new AbortController();
     const signal = sheetState.abortCtrl.signal;
 
@@ -2133,6 +2777,8 @@
   $("btnTakePhoto").addEventListener("click", openCameraFlow);
   $("dockCamera").addEventListener("click", openCameraFlow);
   $("btnUploadPhoto").addEventListener("click", () => $("uploadFileInput").click());
+  $("btnViewAll").addEventListener("click", () => openBrowseAll(null, false));
+  $("btnLoadMore").addEventListener("click", () => fetchBrowsePage(false));
   $("btnOpenHelp").addEventListener("click", () => $("helpDialog").showModal());
   $("dockHelp").addEventListener("click", () => $("helpDialog").showModal());
 
@@ -2145,12 +2791,6 @@
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
     if (file) searchWithBlob(file, file.name);
-  });
-
-  $("eventSelect").addEventListener("change", (e) => {
-    state.eventId = e.target.value;
-    updateEventChip();
-    hideStatus();
   });
 
   $("btnToggleSelect").addEventListener("click", () => {
@@ -2208,8 +2848,12 @@
   });
 
   function setActiveDock(id) {
-    for (const btnId of ["dockGallery", "dockSearch"]) {
-      $(btnId).classList.toggle("is-active", btnId === id);
+    for (const btnId of ["dockSearch", "dockAll", "dockGallery"]) {
+      const btn = $(btnId);
+      const active = btnId === id;
+      btn.classList.toggle("is-active", active);
+      if (active) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
     }
   }
 
@@ -2217,18 +2861,49 @@
     setActiveDock("dockSearch");
     $("searchSection").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  $("dockAll").addEventListener("click", () => {
+    openBrowseAll(null, false);
+  });
   $("dockGallery").addEventListener("click", () => {
-    if (state.photos.length) {
+    if (state.searchCache.photos.length) {
+      state.galleryMode = "search";
+      state.token = state.searchCache.token;
+      state.photos = state.searchCache.photos;
+      state.selectedIds.clear();
+      state.selectMode = false;
+      state.photoBatchOffset = 0;
+      renderGallery();
       setActiveDock("dockGallery");
       $("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      showStatus("error", "ℹ️ กรุณาถ่ายภาพหรือนำเข้าภาพใบหน้าของคุณก่อน เพื่อดูผลลัพธ์ครับ");
+      setActiveDock("dockSearch");
+      $("searchSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      showStatus("error", state.lang === "th"
+        ? "ℹ️ กรุณาถ่ายภาพหรือนำเข้าภาพใบหน้าก่อน เพื่อดู \"รูปของฉัน\" หรือกด \"ภาพทั้งหมด\" เพื่อดูทุกภาพในอัลบั้มครับ"
+        : "ℹ️ Take or import a selfie first to view \"My Photos\", or tap \"All Photos\" to browse the entire album.");
     }
   });
-  $("dockLang").addEventListener("click", () => {
+  $("btnToggleLang").addEventListener("click", () => {
     state.lang = state.lang === "th" ? "en" : "th";
     applyLang();
   });
+
+  // Auto-load next page smoothly when user scrolls near the Load More button in View All mode
+  if ("IntersectionObserver" in window) {
+    const loadMoreObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (
+          entry.isIntersecting &&
+          state.galleryMode === "browse" &&
+          state.browseCache.hasMore &&
+          !state.browseCache.loading
+        ) {
+          fetchBrowsePage(false);
+        }
+      }
+    }, { rootMargin: "320px" });
+    loadMoreObserver.observe($("loadMoreWrap"));
+  }
 
   async function bootstrap() {
     applyLang();
@@ -2241,10 +2916,15 @@
           if (!urlParams.get("event_id") && !pathMatch && cfg.default_event_id) {
             state.eventId = String(cfg.default_event_id);
           }
+          if (cfg.album_name) {
+            state.albumName = String(cfg.album_name);
+            $("albumNamePill").textContent = state.albumName;
+          }
         }
       } catch {}
     }
     await loadEvents();
+    startPresenceLoop();
   }
   bootstrap();
 })();

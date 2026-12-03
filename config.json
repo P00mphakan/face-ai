@@ -1,4 +1,5 @@
 {
   "api_base_url": "https://widely-rss-webcams-bookmarks.trycloudflare.com",
-  "default_event_id": "ce_neo_hexa_2026_dec2"
+  "default_event_id": "all",
+  "album_name": "CE-NEO-HEXA 2026"
 }
